@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funicolare di Capri | Da Marina Grande alla Piazzetta</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display per un tocco editoriale mediterraneo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            capri: {
+              50: '#F0F7FC',
+              100: '#E1EFF8',
+              500: '#0277BD',
+              600: '#01579B',
+              800: '#0B3954',
+              900: '#072638',
+            },
+            limone: {
+              100: '#FEF9C3',
+              400: '#FACC15',
+              500: '#EAB308',
+            },
+            terracotta: {
+              50: '#FFF5F2',
+              500: '#D96B43',
+              600: '#C2552E',
+            },
+            calce: '#FAFBFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Effetto leggera texture mediterranea e transizioni fluide */
+    .hero-bg {
+      background: linear-gradient(180deg, rgba(7, 38, 56, 0.72) 0%, rgba(1, 87, 155, 0.58) 55%, rgba(250, 251, 252, 1) 100%),
+                  radial-gradient(circle at 80% 20%, rgba(250, 204, 21, 0.22), transparent 45%),
+                  linear-gradient(135deg, #072638 0%, #0277BD 100%);
+    }
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 400px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-calce text-slate-800 font-sans antialiased selection:bg-limone-400 selection:text-capri-900">
+
+  <!-- 1. HEADER STICKY -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-capri-600 text-white flex items-center justify-center shadow-md group-hover:bg-capri-800 transition-colors">
+            <!-- Icona SVG Funicolare stilizzata -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 19L21 5"></path>
+              <path d="M7 16l2.5-6.5L15 7l2 5.5-5.5 3.5H7z" fill="currentColor" fill-opacity="0.2"></path>
+              <circle cx="10" cy="11.5" r="1"></circle>
+              <circle cx="14" cy="10" r="1"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif font-bold text-lg sm:text-xl text-capri-900 leading-tight" data-i18n="brandName">Funicolare di Capri</span>
+            <span class="text-[11px] font-medium uppercase tracking-wider text-capri-500" data-i18n="brandSub">Marina Grande ↔ Piazzetta</span>
+          </div>
+        </a>
+
+        <!-- Navigazione Desktop -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#percorso" class="hover:text-capri-600 transition-colors" data-i18n="navRoute">Percorso</a>
+          <a href="#storia" class="hover:text-capri-600 transition-colors" data-i18n="navHistory">Storia & Galleria</a>
+          <a href="#orari-tariffe" class="hover:text-capri-600 transition-colors" data-i18n="navSchedule">Orari & Tariffe</a>
+          <a href="#faq" class="hover:text-capri-600 transition-colors" data-i18n="navFaq">FAQ</a>
+        </nav>
+
+        <!-- Selettore Lingua & Menu Mobile -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="inline-flex rounded-full bg-capri-50 p-1 border border-capri-100" role="group" aria-label="Selettore lingua">
+            <button id="btn-it" onclick="setLanguage('it')" class="px-3 py-1.5 text-xs font-bold rounded-full bg-capri-600 text-white shadow-sm transition-all">IT</button>
+            <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-bold rounded-full text-capri-800 hover:bg-capri-100 transition-all">EN</button>
+          </div>
+
+          <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-xl text-capri-900 hover:bg-capri-50 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100">
+        <div class="flex flex-col gap-2 text-base font-medium text-slate-700">
+          <a href="#percorso" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navRoute">Percorso</a>
+          <a href="#storia" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navHistory">Storia & Galleria</a>
+          <a href="#orari-tariffe" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navSchedule">Orari & Tariffe</a>
+          <a href="#faq" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navFaq">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="hero-bg relative pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+
+        <!-- FOTO INGRESSO: su cellulare compare per prima (order-first), su desktop a destra -->
+        <figure class="order-first lg:order-last relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl ring-4 ring-white/80">
+            <img src="img/ingresso-funicolare.jpg" width="705" height="680"
+                 alt="Ingresso della funicolare a Marina Grande: arco bianco con la scritta FUNICOLARE, accanto al Bar Aprea"
+                 class="w-full h-auto block">
+            <!-- Segnaposto sull'arco: left/top in % della foto (arco a circa 72% / 52%) -->
+            <div class="absolute" style="left:72%; top:52%; transform:translate(-50%,-50%);">
+              <span class="absolute inset-0 rounded-full bg-limone-400 animate-ping opacity-70"></span>
+              <span class="relative flex items-center gap-1.5 bg-limone-400 text-capri-900 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full shadow-lg whitespace-nowrap">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+                <span data-i18n="photoPin">Entrata qui</span>
+              </span>
+            </div>
+          </div>
+          <figcaption class="mt-3 text-sm text-white/90 text-center lg:text-left" data-i18n="photoCaption">
+            Marina Grande: sbarcati dal traghetto, cerca l'arco bianco con la scritta FUNICOLARE accanto al Bar Aprea.
+          </figcaption>
+        </figure>
+
+        <!-- TESTO HERO -->
+        <div class="text-center lg:text-left">
+        <!-- Badge Stato Servizio Live Simulato -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-md text-capri-900 px-4 py-2 rounded-full shadow-lg border border-white/50 mb-8">
+          <span class="relative flex h-3 w-3">
+            <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span id="status-dot" class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+          </span>
+          <span id="service-status-text" class="text-xs sm:text-sm font-bold tracking-wide text-emerald-700 uppercase" data-i18n="statusActive">Servizio Attivo</span>
+          <span class="text-slate-300 hidden sm:inline">|</span>
+          <span class="text-xs sm:text-sm font-semibold text-capri-800">
+            <span data-i18n="nextDepartureLabel">Prossima corsa tra:</span>
+            <span id="countdown-timer" class="font-mono font-bold text-capri-600 bg-capri-50 px-2 py-0.5 rounded-md ml-1">--:--</span>
+          </span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight drop-shadow-sm mb-5" data-i18n="heroTitle">
+          Dal porto alla Piazzetta in 4 minuti
+        </h1>
+        <p class="text-lg sm:text-xl text-capri-50 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-10 font-normal" data-i18n="heroSubtitle">
+          Il collegamento storico e panoramico tra Marina Grande e il cuore di Capri. Corse frequenti, vista sul Golfo di Napoli e accesso immediato al centro.
+        </p>
+
+        <!-- Pulsanti CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+          <a href="#orari-tariffe" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-limone-400 hover:bg-limone-500 text-capri-900 font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all text-base">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span data-i18n="ctaSchedule">Orari & Biglietti</span>
+          </a>
+          <a href="#storia" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/95 hover:bg-white text-capri-900 font-bold px-8 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all text-base border border-white/60">
+            <svg class="w-5 h-5 text-capri-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <span data-i18n="ctaHistory">Scopri la Storia</span>
+          </a>
+        </div>
+        </div><!-- fine TESTO HERO -->
+      </div>
+    </section>
+
+    <!-- 3. STAZIONI & PERCORSO -->
+    <section id="percorso" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2 block" data-i18n="routeEyebrow">Il Percorso</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="routeTitle">Due stazioni, un unico panorama</h2>
+        <p class="text-slate-600 text-base sm:text-lg" data-i18n="routeDesc">Parti dal molo di Marina Grande e sali tra limoneti e gallerie fino a Piazza Umberto I (la Piazzetta).</p>
+      </div>
+
+      <!-- DISEGNO DAL PORTO: img/marina-grande-stilizzata.jpg (clic per ingrandire) + legenda (testi tradotti con data-i18n) -->
+      <div class="grid lg:grid-cols-5 gap-8 items-center bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 mb-12">
+        <figure class="lg:col-span-3">
+          <a href="img/marina-grande-stilizzata.jpg" target="_blank" title="Ingrandisci / Enlarge">
+            <img src="img/marina-grande-stilizzata.jpg" width="1901" height="839" class="w-full h-auto rounded-xl border border-slate-200"
+                 alt="Disegno di Marina Grande: il percorso tratteggiato va dal molo alla biglietteria e poi all'arco della funicolare">
+          </a>
+        </figure>
+        <div class="lg:col-span-2">
+          <h3 class="font-serif text-2xl font-bold text-capri-900 mb-4" data-i18n="mapTitle">Dal traghetto alla funicolare</h3>
+          <ol class="space-y-4 text-slate-700">
+            <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-capri-800 text-white font-bold flex items-center justify-center">1</span>
+              <span data-i18n="mapStep1">Scendi dal traghetto e percorri il molo verso terra.</span></li>
+            <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-capri-800 text-white font-bold flex items-center justify-center">2</span>
+              <span data-i18n="mapStep2">Alla fine del molo gira a destra: la biglietteria è all'angolo dell'edificio.</span></li>
+            <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-limone-400 text-capri-900 font-bold flex items-center justify-center">3</span>
+              <div>
+                <span data-i18n="mapStep3">Con il biglietto attraversa e prosegui sul lungomare fino all'arco bianco FUNICOLARE.</span>
+              </div></li>
+          </ol>
+          <!-- pagamento con carta ai tornelli -->
+          <div class="mt-6 flex gap-3 bg-capri-50 border border-capri-100 rounded-2xl p-4">
+            <svg class="w-6 h-6 shrink-0 text-capri-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <p class="text-sm text-capri-900" data-i18n="mapCard">Hai una carta di credito o di debito contactless? Vai direttamente all'arco (3) e paga ai tornelli, senza passare dalla biglietteria.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEGNO PIAZZETTA: img/piazzetta-stilizzata.jpg (clic per ingrandire) -->
+      <div class="grid lg:grid-cols-5 gap-8 items-center bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 mb-12">
+        <figure class="lg:col-span-3">
+          <a href="img/piazzetta-stilizzata.jpg" target="_blank" title="Ingrandisci / Enlarge">
+            <img src="img/piazzetta-stilizzata.jpg" width="1872" height="1264" loading="lazy" class="w-full h-auto rounded-xl border border-slate-200"
+                 alt="Disegno della Piazzetta: la freccia rossa indica la biglietteria della funicolare, accanto al campanile">
+          </a>
+        </figure>
+        <div class="lg:col-span-2">
+          <h3 class="font-serif text-2xl font-bold text-capri-900 mb-4" data-i18n="piazTitle">In Piazzetta: dove si prende la funicolare</h3>
+          <p class="text-slate-700 mb-4" data-i18n="piazText">La stazione superiore è in Piazza Umberto I, accanto al campanile con l'orologio. L'ingresso è sotto la tenda verde, sul lato della terrazza panoramica, accanto al campanile.</p>
+          <p class="text-sm text-capri-900 bg-capri-50 border border-capri-100 rounded-2xl p-4" data-i18n="piazTip">Dalla piazza sali sulla terrazza panoramica: l'ingresso è lì. Dalla terrazza si vede tutto il Golfo, vale una sosta prima di scendere al porto.</p>
+        </div>
+      </div>
+
+      <!-- Card a confronto delle Stazioni -->
+      <div class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-12">
+        <!-- Stazione a Valle -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 hover:border-capri-300 transition-all">
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block bg-capri-50 text-capri-600 text-xs font-bold px-3 py-1 rounded-full mb-2" data-i18n="valleyBadge">Stazione a Valle • Porto</span>
+              <h3 class="font-serif text-2xl font-bold text-capri-900" data-i18n="valleyName">Marina Grande</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-capri-50 text-capri-600 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-sm font-medium text-slate-500 mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4 text-terracotta-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            </svg>
+            <span data-i18n="valleyAddress">Via Cristoforo Colombo, 14 — 80073 Capri (NA)</span>
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6" data-i18n="valleyDesc">
+            Situata proprio di fronte allo sbarco di traghetti e aliscafi. Le biglietterie si trovano a pochi metri dall'ingresso dei tornelli.
+          </p>
+          <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between text-sm">
+            <span class="text-slate-500 font-medium" data-i18n="openingHoursLabel">Orari indicativi</span>
+            <span class="font-bold text-capri-900" data-i18n="valleyHours">06:30 – 23:00</span>
+          </div>
+        </div>
+
+        <!-- Stazione a Monte -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 hover:border-capri-300 transition-all">
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block bg-terracotta-50 text-terracotta-600 text-xs font-bold px-3 py-1 rounded-full mb-2" data-i18n="summitBadge">Stazione a Monte • Centro</span>
+              <h3 class="font-serif text-2xl font-bold text-capri-900" data-i18n="summitName">Piazzetta (Capri Centro)</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-terracotta-50 text-terracotta-500 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+            </div>
+          </div>
+          <p class="text-sm font-medium text-slate-500 mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4 text-terracotta-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            </svg>
+            <span data-i18n="summitAddress">Piazza Umberto I — 80073 Capri (NA)</span>
+          </p>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6" data-i18n="summitDesc">
+            Sbocca direttamente accanto alla celebre Piazzetta e alla terrazza panoramica. A pochi passi partono i bus verso Anacapri e Marina Piccola.
+          </p>
+          <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between text-sm">
+            <span class="text-slate-500 font-medium" data-i18n="openingHoursLabel">Orari indicativi</span>
+            <span class="font-bold text-capri-900" data-i18n="summitHours">06:30 – 21:20*</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Striscia Dati Tecnici -->
+      <div class="bg-capri-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statLengthValue">663 m</div>
+            <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statLength">Lunghezza tracciato</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statElevationValue">139 m</div>
+            <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statElevation">Dislivello superato</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statTimeValue">~4 min</div>
+            <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statTime">Durata del viaggio</div>
+          </div>
+          <div>
+            <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statSlopeValue">~39%</div>
+            <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statSlope">Pendenza massima</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statYearValue">1905</div>
+            <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statYear">Anno inaugurazione</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3.5 NUOVA SEZIONE: STORIA & GALLERIA -->
+    <section id="storia" class="py-16 sm:py-20 bg-white border-t border-slate-200/80 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2 block" data-i18n="historyEyebrow">Storia & Galleria</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="historyTitle">Oltre un secolo di viaggi su rotaia</h2>
+          <p class="text-slate-600 text-base sm:text-lg" data-i18n="historySubtitle">Dalle antiche mulattiere di Marina Grande alle moderne vetture rosse climatizzate: scopri le tappe principali dell'impianto.</p>
+        </div>
+
+        <!-- Sottosezione: Capri e la nascita della Funicolare (Contesto Storico) -->
+        <div class="mb-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="inline-block bg-capri-50 text-capri-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2" data-i18n="capriHistBadge">Il contesto dell'isola</span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-capri-900" data-i18n="capriHistTitle">Capri e la nascita della Funicolare</h3>
+            </div>
+            <p class="text-sm text-slate-500 max-w-md" data-i18n="capriHistLead">Come un'isola un tempo inaccessibile è diventata il Salotto del Mondo grazie a una rivoluzione su rotaia.</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Epoca 1: Antica Roma -->
+            <div class="bg-calce rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:border-capri-300 transition-all flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-capri-50 text-capri-600 flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-8h6v8"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-terracotta-600" data-i18n="era1Tag">I sec. d.C.</span>
+                <h4 class="font-serif text-xl font-bold text-capri-900 mt-1 mb-3" data-i18n="era1Title">Antica Roma & Capri imperiale</h4>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="era1Desc">
+                  Scelta dagli imperatori Augusto e Tiberio (celebre la sua Villa Jovis), Capri era un rifugio isolato e difeso dalle scogliere, raggiungibile dal mare soltanto attraverso ripidi sentieri e scale scolpite nella roccia.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-200/60 text-xs font-semibold text-capri-700" data-i18n="era1Foot">Accesso: scale e sentieri</div>
+            </div>
+
+            <!-- Epoca 2: Ottocento & Grand Tour -->
+            <div class="bg-calce rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:border-capri-300 transition-all flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-limone-100 text-amber-700 flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700" data-i18n="era2Tag">1826 – Fine '800</span>
+                <h4 class="font-serif text-xl font-bold text-capri-900 mt-1 mb-3" data-i18n="era2Title">Ottocento & il Grand Tour</h4>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="era2Desc">
+                  Con la riscoperta della Grotta Azzurra nel 1826, artisti, scrittori e viaggiatori europei affollarono l'isola. I primi vaporetti approdavano a Marina Grande, ma per salire in Piazzetta restava soltanto la faticosa mulattiera a dorso di mulo.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-200/60 text-xs font-semibold text-amber-800" data-i18n="era2Foot">Accesso: mulattiera e muli</div>
+            </div>
+
+            <!-- Epoca 3: Novecento & Icona Internazionale -->
+            <div class="bg-capri-900 text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="w-12 h-12 rounded-2xl bg-white/10 text-limone-400 flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 19L21 5M7 16l2.5-6.5L15 7l2 5.5-5.5 3.5H7z"/>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-limone-400" data-i18n="era3Tag">1905 – Oggi</span>
+                <h4 class="font-serif text-xl font-bold text-white mt-1 mb-3" data-i18n="era3Title">Novecento & icona internazionale</h4>
+                <p class="text-sm text-capri-100 leading-relaxed" data-i18n="era3Desc">
+                  Nel 1905 l'ingegner Gioacchino Vella trasformò la lunga salita in un viaggio di 4 minuti. La Piazzetta divenne il «Salotto del Mondo» e la funicolare il simbolo della mobilità sostenibile per residenti e visitatori.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/15 text-xs font-semibold text-limone-400" data-i18n="era3Foot">Accesso: 4 minuti su rotaia</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Storica Interattiva -->
+        <div class="max-w-4xl mx-auto mb-16">
+          <div class="relative border-l-2 border-capri-100 pl-6 sm:pl-8 space-y-6">
+            <!-- Tappa 1 -->
+            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-capri-600 border-4 border-white shadow"></span>
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl1Year">Primi del '900</span>
+                  <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl1Title">Le origini e la mulattiera</h3>
+                </div>
+                <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+              <div class="timeline-body mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p data-i18n="tl1Desc">Prima della funicolare, l'unico modo per salire da Marina Grande al centro di Capri era percorrere a piedi o a dorso di mulo la ripida mulattiera lastricata (le scale di via Marina Grande). L'idea di un collegamento meccanizzato nacque per rispondere al crescente flusso turistico e migliorare la vita quotidiana degli isolani.</p>
+              </div>
+            </div>
+
+            <!-- Tappa 2 -->
+            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-capri-500 border-4 border-white shadow"></span>
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-capri-600 bg-capri-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl2Year">Ottobre 1905</span>
+                  <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl2Title">L'inaugurazione dell'ing. Gioacchino Vella</h3>
+                </div>
+                <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+              <div class="timeline-body hidden mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p data-i18n="tl2Desc">Costruita su progetto dell'ingegnere Gioacchino Vella, la funicolare venne inaugurata nell'ottobre del 1905. Fu subito accolta come un capolavoro di ingegneria locale: riusciva a superare un dislivello di circa 139 metri in pochissimi minuti, collegando rapidamente il porto alla Piazzetta.</p>
+              </div>
+            </div>
+
+            <!-- Tappa 3 -->
+            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-capri-500 border-4 border-white shadow"></span>
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-capri-600 bg-capri-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl3Year">Secondo dopoguerra</span>
+                  <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl3Title">Ammodernamenti e boom turistico</h3>
+                </div>
+                <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+              <div class="timeline-body hidden mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p data-i18n="tl3Desc">Nel corso dei decenni l'impianto ha subito diversi interventi di rinnovamento per adeguarsi alle normative di sicurezza e all'aumento esponenziale dei passeggeri. Le vecchie carrozze in legno e ferro furono progressivamente sostituite da vetture più capienti e moderne.</p>
+              </div>
+            </div>
+
+            <!-- Tappa 4 -->
+            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+              <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-limone-500 border-4 border-white shadow"></span>
+              <div class="flex items-center justify-between gap-4">
+                <div>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-limone-100 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl4Year">1990 – 2018 – Oggi</span>
+                  <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl4Title">Le grandi revisioni e le vetture rosse</h3>
+                </div>
+                <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+              <div class="timeline-body hidden mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p data-i18n="tl4Desc">Dopo importanti revisioni tecniche nel 1990 e nel 2018, oggi l'impianto utilizza le iconiche vetture rosse climatizzate che trasportano centinaia di passeggeri all'ora tra gallerie, archi in pietra e terrazze affacciate sui limoneti.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Galleria Fotografica: foto vere in img/ + Lightbox (clic per ingrandire) -->
+        <div id="galleria" class="grid md:grid-cols-3 gap-6">
+          <!-- Card 1: ingresso oggi (img/ingresso-funicolare.jpg) -->
+          <div class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(0)">
+            <div class="relative aspect-[4/3] overflow-hidden bg-capri-900">
+              <img src="img/ingresso-funicolare.jpg" alt="L'ingresso della funicolare a Marina Grande" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
+              <span class="absolute z-20 top-3 right-3 bg-white/90 backdrop-blur text-capri-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow">Zoom</span>
+            </div>
+            <div class="p-5">
+              <p class="text-sm font-semibold text-capri-900" data-i18n="gal1Cap">L'ingresso della funicolare a Marina Grande, oggi</p>
+            </div>
+          </div>
+
+          <!-- Card 2: vettura rossa (img/vettura-rossa.jpg, da fornire) -->
+          <div class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(1)">
+            <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
+              <img src="img/vettura-rossa.jpg" alt="La vettura rossa della funicolare in salita verso la Piazzetta" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
+              <span class="absolute top-3 left-3 bg-slate-900/80 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="gal2Badge">1905 – 1950</span>
+            </div>
+            <div class="p-5">
+              <p class="text-sm font-semibold text-capri-900" data-i18n="gal2Cap">La vettura rossa in salita verso la Piazzetta</p>
+            </div>
+          </div>
+
+          <!-- Card 3: cartolina d epoca (img/cartolina-funicolare-epoca.jpg) -->
+          <div class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(2)">
+            <div class="relative aspect-[4/3] overflow-hidden bg-capri-800">
+              <img src="img/cartolina-funicolare-epoca.jpg" alt="Cartolina d'epoca: la vettura esce dalla galleria" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
+              <span class="absolute top-3 left-3 bg-capri-900/80 text-limone-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="gal3Badge">Cartolina</span>
+            </div>
+            <div class="p-5">
+              <p class="text-sm font-semibold text-capri-900" data-i18n="gal3Cap">Cartolina d'epoca: la vettura esce dalla galleria</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ORARI & TARIFFE -->
+    <section id="orari-tariffe" class="py-16 sm:py-20 bg-capri-50/70 border-y border-capri-100/80 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-capri-600 mb-2 block" data-i18n="scheduleEyebrow">Orari & Tariffe</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="scheduleTitle">Pianifica la tua salita</h2>
+          <p class="text-slate-600 text-base" data-i18n="scheduleSubtitle">Seleziona la stagione per visualizzare le fasce indicative delle corse e le tariffe principali.</p>
+        </div>
+
+        <!-- Switch Stagione -->
+        <div class="flex justify-center mb-8">
+          <div class="inline-flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
+            <button id="season-summer" onclick="setSeason('summer')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-capri-600 text-white shadow-sm transition-all" data-i18n="seasonSummer">
+              Stagione Estiva
+            </button>
+            <button id="season-winter" onclick="setSeason('winter')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-capri-900 transition-all" data-i18n="seasonWinter">
+              Stagione Invernale
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-6">
+          <!-- Tabella Orari (3 colonne) -->
+          <div class="lg:col-span-3 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+            <h3 class="font-serif text-xl font-bold text-capri-900 mb-4 flex items-center justify-between">
+              <span id="schedule-card-title" data-i18n="summerTitle">Orario Estivo (Aprile – Ottobre)</span>
+              <span class="text-xs font-sans font-semibold bg-capri-50 text-capri-600 px-3 py-1 rounded-full" id="schedule-freq">Ogni 10-15 min</span>
+            </h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                    <th class="py-3 pr-4" data-i18n="thDay">Giorno / Fascia</th>
+                    <th class="py-3 px-2" data-i18n="thFirst">Prima corsa</th>
+                    <th class="py-3 pl-2" data-i18n="thLast">Ultima corsa</th>
+                  </tr>
+                </thead>
+                <tbody id="schedule-tbody" class="divide-y divide-slate-100 text-sm sm:text-base font-medium text-slate-700">
+                  <!-- Popolato da JS -->
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-4 leading-relaxed" data-i18n="scheduleNote">
+              * Le fasce orarie possono subire variazioni per manutenzione o decisioni dell'operatore locale. Dopo la chiusura serale il collegamento è garantito dal servizio bus o taxi.
+            </p>
+          </div>
+
+          <!-- Tariffe Indicative (2 colonne) -->
+          <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-capri-900 mb-4" data-i18n="faresTitle">Tariffe Indicative</h3>
+              <ul class="space-y-4">
+                <li class="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <div>
+                    <div class="font-semibold text-capri-900" data-i18n="fareSingle">Corsa singola</div>
+                    <div class="text-xs text-slate-500" data-i18n="fareSingleSub">Adulti (non residenti)</div>
+                  </div>
+                  <span class="font-bold text-lg text-capri-600" data-i18n="fareSinglePrice">€ 2,40 – 2,50</span>
+                </li>
+                <li class="flex items-center justify-between pb-3 border-b border-slate-100">
+                  <div>
+                    <div class="font-semibold text-capri-900" data-i18n="fareLuggage">Bagagli ingombranti</div>
+                    <div class="text-xs text-slate-500" data-i18n="fareLuggageSub">Valigie grandi oltre il formato cabina</div>
+                  </div>
+                  <span class="font-bold text-base text-capri-600" data-i18n="fareLuggagePrice">€ 2,40*</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <div>
+                    <div class="font-semibold text-capri-900" data-i18n="farePets">Animali domestici</div>
+                    <div class="text-xs text-slate-500" data-i18n="farePetsSub">Con guinzaglio e museruola / trasportino</div>
+                  </div>
+                  <span class="font-bold text-base text-capri-600" data-i18n="farePetsPrice">Tariffa ridotta*</span>
+                </li>
+              </ul>
+            </div>
+            <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl mt-6 leading-relaxed" data-i18n="faresDisclaimer">
+              Nota: i prezzi riportati sono puramente indicativi e possono variare in base alla stagione o a delibere locali. Verifica sempre in biglietteria.
+            </p>
+          </div>
+        </div>
+
+        <!-- Avviso Affluenza -->
+        <div class="mt-8 bg-limone-100/80 border border-limone-400/60 rounded-2xl p-5 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-xl bg-limone-400 text-capri-900 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-capri-900 text-sm sm:text-base" data-i18n="crowdTitle">Consiglio sull'affluenza al porto</h4>
+            <p class="text-sm text-capri-900/80 mt-1 leading-relaxed" data-i18n="crowdText">
+              Tra le 09:30 e le 12:30 (coincidenza arrivi aliscafi da Napoli e Sorrento) e al rientro serale (16:30 – 18:30) possono formarsi code alla biglietteria. Valuta l'acquisto anticipato o la partenza nei minuti intermedi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONSIGLI PRATICI -->
+    <section id="consigli" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2 block" data-i18n="tipsEyebrow">Consigli Pratici</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="tipsTitle">Tutto quello che serve prima di partire</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+          <div class="w-12 h-12 rounded-2xl bg-capri-50 text-capri-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-capri-900 mb-2" data-i18n="tip1Title">Valigie & Bagagli</h3>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="tip1Desc">
+            I vagoni sono comodi per zaini e trolley da cabina. Per valigie molto grandi è previsto un supplemento e puoi valutare i servizi di facchinaggio dal porto agli hotel.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+          <div class="w-12 h-12 rounded-2xl bg-limone-100 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-capri-900 mb-2" data-i18n="tip2Title">Biglietterie al Porto</h3>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="tip2Desc">
+            Appena sceso dall'aliscafo trovi la biglietteria sulla destra lungo la banchina principale. È consigliabile tenere pronta la carta contactless o contanti di piccolo taglio.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+          <div class="w-12 h-12 rounded-2xl bg-terracotta-50 text-terracotta-500 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-capri-900 mb-2" data-i18n="tip3Title">Verso Anacapri</h3>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="tip3Desc">
+            La funicolare si ferma a Capri Centro (Piazzetta). Per raggiungere Anacapri, la Grotta Azzurra o il Monte Solaro puoi prendere il bus locale o un caratteristico taxi scoperto.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ ACCORDION -->
+    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200/80 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-capri-600 mb-2 block" data-i18n="navFaq">FAQ</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900" data-i18n="faqTitle">Domande Frequenti</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
+              <span data-i18n="faq1Q">Dove si comprano i biglietti della funicolare?</span>
+              <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="faq1A">
+                I biglietti si acquistano presso le biglietterie fisiche situate di fronte agli imbarchi di Marina Grande oppure all'ingresso della stazione della Piazzetta. Verifica sul posto eventuali varchi con pagamento contactless diretto.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
+              <span data-i18n="faq2Q">Posso portare bagagli grandi o valigie?</span>
+              <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="faq2A">
+                Sì, è consentito portare bagagli, ma per colli ingombranti oltre le dimensioni standard da cabina è previsto un titolo di viaggio aggiuntivo. Nei momenti di massima affluenza potrebbe essere richiesto di attendere la corsa successiva.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
+              <span data-i18n="faq3Q">Gli animali domestici sono ammessi?</span>
+              <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="faq3A">
+                Sì, gli animali domestici di piccola e media taglia sono generalmente ammessi se muniti di trasportino o di guinzaglio e museruola, con eventuale biglietto dedicato secondo le regole dell'operatore.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
+              <span data-i18n="faq4Q">La funicolare è accessibile con passeggini o sedie a rotelle?</span>
+              <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="faq4A">
+                Entrambe le stazioni dispongono di accessi dedicati e personale di assistenza. Per passeggini o carrozzine conviene segnalarsi al personale ai varchi per salire nelle carrozze con spazio pianeggiante riservato.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+            <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
+              <span data-i18n="faq5Q">Cosa succede in caso di maltempo o chiusura serale?</span>
+              <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <p class="px-5 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="faq5A">
+                In caso di sospensione per manutenzione, maltempo eccezionale o oltre l'orario di chiusura serale, sono attivi i collegamenti sostitutivi con i bus pubblici locali e il servizio taxi tra Marina Grande e Capri Centro.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-capri-900 text-capri-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8 border-b border-capri-800 pb-8">
+      <div>
+        <div class="font-serif text-2xl font-bold text-white mb-2" data-i18n="brandName">Funicolare di Capri</div>
+        <p class="text-sm text-capri-100/80 max-w-md" data-i18n="footerTagline">
+          Collegamento rapido Marina Grande ↔ Piazza Umberto I (Piazzetta), Isola di Capri.
+        </p>
+      </div>
+      <div class="text-sm space-y-1 text-capri-100/80">
+        <p><strong class="text-white" data-i18n="footerAddressLabel">Indirizzo valle:</strong> <span data-i18n="footerAddress">Via Cristoforo Colombo, 14 — Capri</span></p>
+        <p><strong class="text-white" data-i18n="footerInfoLabel">Info & Recapiti:</strong> <span data-i18n="footerPhone">+39 081 000 0000 (segnaposto)</span></p>
+        <p><strong class="text-white">Email:</strong> <span data-i18n="footerEmail">info@esempio-funicolarecapri.it</span></p>
+      </div>
+    </div>
+    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-capri-100/60">
+      <p data-i18n="footerPrototype">Prototipo illustrativo non ufficiale realizzato a scopo dimostrativo. Orari e tariffe sono indicativi e soggetti a verifica presso il gestore locale.</p>
+      <p data-i18n="footerCopyright">© 2026 Funicolare di Capri (Demo)</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODALE GALLERIA -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-capri-900/90 backdrop-blur-sm p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" aria-label="Chiudi" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-capri-900 flex items-center justify-center shadow hover:bg-limone-400 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="lightbox-media" class="w-full aspect-[4/3] bg-capri-900"></div>
+      <div class="p-6 text-center">
+        <p id="lightbox-caption" class="font-serif text-lg font-bold text-capri-900"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT: Traduzioni, Countdown, Stagioni, Timeline, Lightbox e Accordion -->
+  <script src="testi.js"></script>
+  <script>
+    // Tutti i testi, orari e prezzi stanno in testi.js, divisi per sezione:
+    //   testiSito["Prezzi"].fareSingle = { it: "Corsa singola", en: "Single ticket" }
+    // Qui le sezioni si uniscono in un elenco unico, cosi' ogni testo si legge con
+    //   testi.fareSingle.it
+    const testi = Object.assign({}, ...Object.values(testiSito));
+
+    let currentLang = 'it';
+    let currentSeason = 'summer';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Aggiorna stile bottoni lingua
+      const btnIt = document.getElementById('btn-it');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'it') {
+        btnIt.className = "px-3 py-1.5 text-xs font-bold rounded-full bg-capri-600 text-white shadow-sm transition-all";
+        btnEn.className = "px-3 py-1.5 text-xs font-bold rounded-full text-capri-800 hover:bg-capri-100 transition-all";
+      } else {
+        btnEn.className = "px-3 py-1.5 text-xs font-bold rounded-full bg-capri-600 text-white shadow-sm transition-all";
+        btnIt.className = "px-3 py-1.5 text-xs font-bold rounded-full text-capri-800 hover:bg-capri-100 transition-all";
+      }
+
+      // Applica traduzioni
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (testi[key]) el.textContent = testi[key][lang];
+      });
+
+      renderSchedule();
+    }
+
+    function setSeason(season) {
+      currentSeason = season;
+      const btnSummer = document.getElementById('season-summer');
+      const btnWinter = document.getElementById('season-winter');
+
+      if (season === 'summer') {
+        btnSummer.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-capri-600 text-white shadow-sm transition-all";
+        btnWinter.className = "px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-capri-900 transition-all";
+      } else {
+        btnWinter.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-capri-600 text-white shadow-sm transition-all";
+        btnSummer.className = "px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-capri-900 transition-all";
+      }
+
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const titleEl = document.getElementById('schedule-card-title');
+      const freqEl = document.getElementById('schedule-freq');
+      const tbody = document.getElementById('schedule-tbody');
+
+      // Le chiavi iniziano con la stagione: summerTitle, summerFreq, summerRiga1Giorno...
+      titleEl.textContent = testi[currentSeason + 'Title'][currentLang];
+      freqEl.textContent = testi[currentSeason + 'Freq'][currentLang];
+
+      // Tre righe per stagione; una riga con il giorno vuoto non viene mostrata
+      tbody.innerHTML = '';
+      const stileCelle = { Giorno: 'py-3.5 pr-4', Prima: 'py-3.5 px-2 text-capri-800', Ultima: 'py-3.5 pl-2 font-bold text-capri-600' };
+      for (let numero = 1; numero <= 3; numero++) {
+        if (!testi[currentSeason + 'Riga' + numero + 'Giorno'][currentLang]) continue;
+        const riga = tbody.insertRow();
+        for (const colonna in stileCelle) {
+          const cella = riga.insertCell();
+          cella.className = stileCelle[colonna];
+          cella.textContent = testi[currentSeason + 'Riga' + numero + colonna][currentLang];
+        }
+      }
+    }
+
+    // Countdown simulato prossima corsa (ciclo ogni 15 minuti)
+    function updateCountdown() {
+      const now = new Date();
+      const minutes = now.getMinutes();
+      const seconds = now.getSeconds();
+      const minsLeft = 14 - (minutes % 15);
+      const secsLeft = 59 - seconds;
+
+      const formatted = `${String(minsLeft).padStart(2, '0')}:${String(secsLeft).padStart(2, '0')}`;
+      document.getElementById('countdown-timer').textContent = formatted;
+    }
+
+    // Accordion FAQ
+    document.querySelectorAll('.accordion-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.accordion-item');
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
+
+    // Timeline Storica Interattiva
+    function toggleTimeline(el) {
+      const body = el.querySelector('.timeline-body');
+      const icon = el.querySelector('.timeline-icon');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.classList.toggle('rotate-180', isHidden);
+    }
+
+    // Lightbox Galleria
+    const galleryCaptions = [
+      { key: 'gal1Cap' },
+      { key: 'gal2Cap' },
+      { key: 'gal3Cap' }
+    ];
+
+    function openLightbox(index) {
+      const modal = document.getElementById('lightbox-modal');
+      const media = document.getElementById('lightbox-media');
+      const caption = document.getElementById('lightbox-caption');
+      const cards = document.querySelectorAll('#galleria > div');   // solo le card della galleria
+      // copia la foto della card cliccata e la mostra intera dentro la finestra
+      const fotoGrande = cards[index].querySelector('img').cloneNode(true);
+      fotoGrande.className = 'w-full h-full object-contain';
+      media.innerHTML = '';
+      media.appendChild(fotoGrande);
+      caption.textContent = testi[galleryCaptions[index].key][currentLang];
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target.id !== 'lightbox-modal') return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Inizializzazione: setLanguage scrive nella pagina i testi di testi.js
+    setLanguage('it');
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

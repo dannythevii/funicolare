@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 1060 561" role="img" aria-label="Schema della Piazzetta: ingresso della stazione della funicolare sotto la tenda verde, accanto al campanile" xmlns:c2pa="http://c2pa.org/manifest">
+<!--
+  Schema semplificato della Piazzetta (Piazza Umberto I) in stile geometra.
+  Ricalcato dalla vista 3D obliqua: coordinate = pixel dello screenshot 1132x601.
+  Esempio: la tenda verde della stazione è il rettangolo x 429..481, y 207..267 (ingrandita per leggibilità).
+  Stessi retini dello schema del porto: edifici a 45°, terrazza a puntini radi,
+  verde a cerchietti, freccia rossa = ingresso stazione (si entra dal lato della terrazza), anello giallo = punto di arrivo/partenza.
+-->
+<defs>
+  <pattern id="edificio" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#333" stroke-width="0.7"/>
+  </pattern>
+  <pattern id="paese" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="10" stroke="#999" stroke-width="0.6"/>
+  </pattern>
+  <pattern id="terrazza" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="6" cy="6" r="0.9" fill="#777"/>
+  </pattern>
+  <pattern id="verde" width="16" height="16" patternUnits="userSpaceOnUse">
+    <circle cx="5" cy="5" r="3.2" fill="none" stroke="#6b8f5e" stroke-width="0.8"/>
+    <circle cx="12" cy="12" r="2.6" fill="none" stroke="#6b8f5e" stroke-width="0.8"/>
+  </pattern>
+  <marker id="freccia" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
+    <path d="M0 0 L10 5 L0 10 Z" fill="#C62828"/>
+  </marker>
+</defs>
+
+<!-- foglio -->
+<rect x="40" y="40" width="1060" height="561" fill="#fff"/>
+
+<!-- VERDE: giardini e terrazzamenti in alto a sinistra -->
+<path d="M40 40 L400 40 L380 110 L330 200 L240 270 L90 330 L40 330 Z" fill="url(#verde)"/>
+
+<!-- PAESE sullo sfondo e sui lati (retino chiaro, solo masse) -->
+<g fill="url(#paese)" stroke="#000" stroke-width="1">
+  <path d="M600 40 L1100 40 L1100 230 L1030 240 L1020 150 L700 80 L600 75 Z"/>
+  <path d="M930 240 L1030 240 L1100 230 L1100 601 L760 601 L780 460 L900 445 Z"/>
+  <path d="M40 330 L90 330 L80 420 L110 580 L40 601 Z"/>
+</g>
+
+<!-- TERRAZZA BELVEDERE della stazione (pavimento) -->
+<path d="M85 400 L240 270 L330 210 L410 195 L460 330 L470 385 L330 470 L250 505 L170 470 Z" fill="url(#terrazza)" stroke="#000" stroke-width="1.6"/>
+<!-- parapetto con le colonnine verso il panorama -->
+<path d="M90 395 L245 268 L335 205" fill="none" stroke="#000" stroke-width="3"/>
+<g fill="#000"><circle cx="130" cy="362" r="2.5"/><circle cx="170" cy="329" r="2.5"/><circle cx="210" cy="296" r="2.5"/><circle cx="262" cy="257" r="2.5"/><circle cx="300" cy="230" r="2.5"/></g>
+<!-- scalinata a sinistra -->
+<g stroke="#000" stroke-width="1">
+  <line x1="170" y1="345" x2="215" y2="380"/><line x1="182" y1="336" x2="227" y2="371"/><line x1="194" y1="327" x2="239" y2="362"/><line x1="206" y1="318" x2="251" y2="353"/>
+</g>
+
+<!-- PIAZZA (pavimento): solo contorno -->
+<path d="M470 385 L560 400 L640 380 L720 330 L800 270 L920 280 L960 330 L900 440 L780 455 L700 500 L680 601 L360 601 L330 470 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>
+
+<!-- EDIFICIO DELLA STAZIONE e corpi vicini (retino 45°) -->
+<g fill="url(#edificio)" stroke="#000" stroke-width="2">
+  <path d="M400 85 L590 80 L620 120 L665 170 L640 250 L560 240 L475 210 L405 225 Z"/>  <!-- stazione superiore -->
+  <path d="M640 85 L1010 150 L1020 240 L930 240 L820 210 L700 160 Z"/>                  <!-- palazzi sul fondo -->
+  <path d="M345 478 L470 412 L665 482 L660 601 L365 601 Z"/>                              <!-- palazzo in primo piano -->
+  <path d="M90 430 L170 470 L250 505 L235 580 L110 580 Z"/>                               <!-- palazzo in basso a sinistra -->
+</g>
+
+<!-- TORRE DELL'OROLOGIO (campanile) vista di sbieco: faccia frontale + fianco in ombra.
+     Dal basso: passaggio ad arco, fasce marcapiano, OROLOGIO, cella campanaria con campana,
+     cornicione, tamburo con finestrelle, CUPOLETTA e lanternino. Faccia frontale x 488..548, y 200..400 -->
+<g stroke="#000">
+  <!-- fianco in ombra -->
+  <path d="M548 200 L570 191 L570 392 L548 400 Z" fill="url(#edificio)" stroke-width="2"/>
+  <!-- faccia frontale -->
+  <rect x="488" y="200" width="60" height="200" fill="#fff" stroke-width="2.4"/>
+  <!-- fasce marcapiano -->
+  <line x1="488" y1="290" x2="548" y2="290" stroke-width="1.2"/><line x1="548" y1="290" x2="570" y2="282" stroke-width="1.2"/>
+  <line x1="488" y1="345" x2="548" y2="345" stroke-width="1.2"/><line x1="548" y1="345" x2="570" y2="337" stroke-width="1.2"/>
+  <!-- passaggio ad arco alla base -->
+  <path d="M503 400 L503 375 A15 15 0 0 1 533 375 L533 400" fill="#ddd" stroke-width="1.6"/>
+  <!-- OROLOGIO: quadrante con 12 tacche e lancette -->
+  <circle cx="518" cy="262" r="17" fill="#fff" stroke-width="2"/>
+  <circle cx="518" cy="262" r="13" fill="none" stroke-width="0.6"/>
+  <g stroke-width="1.4">
+    <line x1="518" y1="247" x2="518" y2="251"/><line x1="518" y1="273" x2="518" y2="277"/>
+    <line x1="503" y1="262" x2="507" y2="262"/><line x1="529" y1="262" x2="533" y2="262"/>
+  </g>
+  <g stroke-width="0.8">
+    <line x1="525.5" y1="249" x2="524.5" y2="251"/><line x1="531" y1="254.5" x2="529" y2="255.5"/>
+    <line x1="531" y1="269.5" x2="529" y2="268.5"/><line x1="525.5" y1="275" x2="524.5" y2="273"/>
+    <line x1="510.5" y1="275" x2="511.5" y2="273"/><line x1="505" y1="269.5" x2="507" y2="268.5"/>
+    <line x1="505" y1="254.5" x2="507" y2="255.5"/><line x1="510.5" y1="249" x2="511.5" y2="251"/>
+  </g>
+  <line x1="518" y1="262" x2="518" y2="252" stroke-width="2" stroke-linecap="round"/>
+  <line x1="518" y1="262" x2="525" y2="266" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="518" cy="262" r="1.6" fill="#000"/>
+  <!-- cella campanaria: apertura ad arco con campana -->
+  <path d="M505 240 L505 220 A13 13 0 0 1 531 220 L531 240 Z" fill="#555" stroke-width="1.6"/>
+  <path d="M512 236 Q512 222 518 222 Q524 222 524 236 Z" fill="#c9a227" stroke-width="1"/>
+  <line x1="510" y1="236" x2="526" y2="236" stroke-width="1.2"/>
+  <!-- apertura sul fianco -->
+  <path d="M553 236 L553 219 A6 7 0 0 1 565 214 L565 232 Z" fill="#555" stroke-width="1.2"/>
+  <!-- cornicione -->
+  <rect x="483" y="192" width="70" height="9" fill="#fff" stroke-width="2"/>
+  <path d="M553 192 L575 184 L575 191 L553 201 Z" fill="#fff" stroke-width="1.6"/>
+  <!-- tamburo con finestrelle -->
+  <rect x="494" y="172" width="52" height="20" fill="#fff" stroke-width="1.8"/>
+  <rect x="502" y="176" width="6" height="11" rx="3" fill="#555" stroke-width="0.8"/>
+  <rect x="517" y="176" width="6" height="11" rx="3" fill="#555" stroke-width="0.8"/>
+  <rect x="532" y="176" width="6" height="11" rx="3" fill="#555" stroke-width="0.8"/>
+  <!-- cupoletta con costoloni -->
+  <path d="M494 172 Q494 132 520 126 Q546 132 546 172 Z" fill="#fff" stroke-width="2.2"/>
+  <path d="M507 172 Q506 140 520 126 M533 172 Q534 140 520 126 M520 126 L520 172" fill="none" stroke-width="0.9"/>
+  <!-- lanternino e pinnacolo -->
+  <rect x="515" y="113" width="10" height="13" fill="#fff" stroke-width="1.4"/>
+  <path d="M513 113 Q520 103 527 113 Z" fill="#fff" stroke-width="1.4"/>
+  <line x1="520" y1="104" x2="520" y2="96" stroke-width="1.6"/>
+  <circle cx="520" cy="95" r="2" fill="#000"/>
+</g>
+
+<!-- TAVOLINI DEI BAR: tende bianche e ombrelloni -->
+<g fill="#fff" stroke="#000" stroke-width="1.3">
+  <path d="M665 240 L760 215 L815 265 L720 300 Z"/>
+  <g>
+    <circle cx="665" cy="335" r="20"/><circle cx="705" cy="345" r="20"/><circle cx="740" cy="360" r="18"/>
+    <circle cx="690" cy="380" r="18"/><circle cx="728" cy="392" r="16"/>
+  </g>
+  <g>
+    <rect x="800" y="285" width="38" height="30"/><rect x="842" y="285" width="38" height="30"/><rect x="884" y="290" width="38" height="30"/>
+    <rect x="800" y="320" width="38" height="30"/><rect x="842" y="320" width="38" height="30"/><rect x="884" y="325" width="38" height="30"/>
+    <rect x="805" y="355" width="38" height="30"/><rect x="847" y="355" width="38" height="30"/>
+    <rect x="810" y="390" width="38" height="30"/><rect x="852" y="390" width="38" height="30"/>
+  </g>
+</g>
+<!-- spicchi degli ombrelloni rotondi -->
+<g stroke="#000" stroke-width="0.5">
+  <line x1="645" y1="335" x2="685" y2="335"/><line x1="665" y1="315" x2="665" y2="355"/>
+  <line x1="685" y1="345" x2="725" y2="345"/><line x1="705" y1="325" x2="705" y2="365"/>
+</g>
+
+<!-- TENDA VERDE = INGRESSO STAZIONE (unico elemento colorato oltre al percorso) -->
+<rect x="429" y="207" width="52" height="60" fill="#2e7d5b" stroke="#000" stroke-width="2"/>
+<g stroke="#fff" stroke-width="1.2" opacity="0.8"><line x1="442" y1="209" x2="442" y2="265"/><line x1="455" y1="209" x2="455" y2="265"/><line x1="468" y1="209" x2="468" y2="265"/></g>
+
+
+
+<!-- DETTAGLI-INIZIO -->
+<circle cx="90" cy="90" r="22" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="90" cy="90" r="2" fill="#4f7a43"/>
+<circle cx="150" cy="70" r="18" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="150" cy="70" r="2" fill="#4f7a43"/>
+<circle cx="210" cy="110" r="24" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="210" cy="110" r="2" fill="#4f7a43"/>
+<circle cx="270" cy="80" r="16" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="270" cy="80" r="2" fill="#4f7a43"/>
+<circle cx="320" cy="130" r="20" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="320" cy="130" r="2" fill="#4f7a43"/>
+<circle cx="60" cy="200" r="20" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="60" cy="200" r="2" fill="#4f7a43"/>
+<circle cx="130" cy="180" r="16" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="130" cy="180" r="2" fill="#4f7a43"/>
+<circle cx="190" cy="230" r="22" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="190" cy="230" r="2" fill="#4f7a43"/>
+<circle cx="260" cy="190" r="18" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="260" cy="190" r="2" fill="#4f7a43"/>
+<circle cx="80" cy="290" r="16" fill="#fff" stroke="#4f7a43" stroke-width="1.3"/><circle cx="80" cy="290" r="2" fill="#4f7a43"/>
+<rect x="90" y="391" width="4" height="4" fill="#000"/>
+<rect x="110" y="374" width="4" height="4" fill="#000"/>
+<rect x="130" y="358" width="4" height="4" fill="#000"/>
+<rect x="150" y="342" width="4" height="4" fill="#000"/>
+<rect x="170" y="325" width="4" height="4" fill="#000"/>
+<rect x="190" y="308" width="4" height="4" fill="#000"/>
+<rect x="210" y="292" width="4" height="4" fill="#000"/>
+<rect x="230" y="276" width="4" height="4" fill="#000"/>
+<rect x="250" y="259" width="4" height="4" fill="#000"/>
+<rect x="270" y="242" width="4" height="4" fill="#000"/>
+<rect x="290" y="226" width="4" height="4" fill="#000"/>
+<rect x="310" y="210" width="4" height="4" fill="#000"/>
+<rect x="230" y="330" width="26" height="7" fill="#fff" stroke="#000" stroke-width="0.9" transform="rotate(-38 230 330)"/>
+<rect x="280" y="300" width="26" height="7" fill="#fff" stroke="#000" stroke-width="0.9" transform="rotate(-38 280 300)"/>
+<rect x="320" y="270" width="26" height="7" fill="#fff" stroke="#000" stroke-width="0.9" transform="rotate(-38 320 270)"/>
+<circle cx="600" cy="420" r="5" fill="#fff" stroke="#000" stroke-width="0.9"/><circle cx="592" cy="420" r="2" fill="#000"/><circle cx="608" cy="420" r="2" fill="#000"/>
+<circle cx="630" cy="435" r="5" fill="#fff" stroke="#000" stroke-width="0.9"/><circle cx="622" cy="435" r="2" fill="#000"/><circle cx="638" cy="435" r="2" fill="#000"/>
+<circle cx="760" cy="420" r="5" fill="#fff" stroke="#000" stroke-width="0.9"/><circle cx="752" cy="420" r="2" fill="#000"/><circle cx="768" cy="420" r="2" fill="#000"/>
+<circle cx="790" cy="430" r="5" fill="#fff" stroke="#000" stroke-width="0.9"/><circle cx="782" cy="430" r="2" fill="#000"/><circle cx="798" cy="430" r="2" fill="#000"/>
+<circle cx="820" cy="425" r="5" fill="#fff" stroke="#000" stroke-width="0.9"/><circle cx="812" cy="425" r="2" fill="#000"/><circle cx="828" cy="425" r="2" fill="#000"/>
+<circle cx="620" cy="470" r="5" fill="#fff" stroke="#000" stroke-width="0.9"/><circle cx="612" cy="470" r="2" fill="#000"/><circle cx="628" cy="470" r="2" fill="#000"/>
+<circle cx="760" cy="445" r="5" fill="#fff" stroke="#000" stroke-width="0.9"/><circle cx="752" cy="445" r="2" fill="#000"/><circle cx="768" cy="445" r="2" fill="#000"/>
+<rect x="700" y="105" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="726" y="110" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="752" y="114" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="778" y="118" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="804" y="123" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="830" y="127" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="856" y="132" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="882" y="136" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="908" y="141" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="934" y="145" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="960" y="149" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="986" y="154" width="10" height="13" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="380" y="460" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="410" y="466" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="440" y="472" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="470" y="478" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="500" y="484" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="530" y="490" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="560" y="496" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<rect x="590" y="502" width="12" height="14" fill="#fff" stroke="#000" stroke-width="0.7"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<rect x="188" y="121" width="224" height="44" rx="5" fill="#fff" stroke="#0B3954" stroke-width="1.4" opacity="0.95"/><text x="300" y="140" font-size="15" font-weight="bold" fill="#0B3954">Funicolare · Biglietteria</text><text x="300" y="158" font-size="13" font-weight="normal" font-style="italic" fill="#0B3954">Funicular · Ticket office</text>
+<line x1="380" y1="156" x2="425" y2="200" stroke="#0B3954" stroke-width="1.6"/>
+<text x="740" y="520" font-size="24" font-weight="bold" letter-spacing="2" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">PIAZZETTA</text><text x="740" y="520" font-size="24" font-weight="bold" letter-spacing="2" fill="#0B3954">PIAZZETTA</text>
+<text x="740" y="542" font-size="14" font-style="italic" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">Piazza Umberto I</text><text x="740" y="542" font-size="14" font-style="italic" fill="#0B3954">Piazza Umberto I</text>
+<text x="230" y="430" font-size="17" font-weight="bold" letter-spacing="1" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">Belvedere</text><text x="230" y="430" font-size="17" font-weight="bold" letter-spacing="1" fill="#0B3954">Belvedere</text>
+<text x="525" y="420" font-size="13" font-style="italic" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round">Campanile / Clock tower</text><text x="525" y="420" font-size="13" font-style="italic" fill="#0B3954">Campanile / Clock tower</text>
+</g>
+<!-- DETTAGLI-FINE -->
+
+<!-- CARTELLO BIGLIETTERIA sulla tenda verde (44x44 unita', centrato sulla tenda: x 433..477, y 215..259) -->
+<g>
+  <rect x="433" y="215" width="44" height="44" rx="5" fill="#fff"/>
+  <image x="435" y="217" width="40" height="40" href="data:image/png;base64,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"/>
+</g>
+<!-- anello giallo di evidenza attorno all'ingresso -->
+<ellipse cx="455" cy="237" rx="48" ry="52" fill="none" stroke="#FACC15" stroke-width="6"/>
+<ellipse cx="455" cy="237" rx="48" ry="52" fill="none" stroke="#0B3954" stroke-width="1.2"/>
+
+<!-- FRECCIA verso l'ingresso: dalla piazza, passando a sinistra del campanile -->
+<path d="M300 332 Q355 300 416 270" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+<path d="M300 332 Q355 300 416 270" fill="none" stroke="#C62828" stroke-width="5" stroke-linecap="round" marker-end="url(#freccia)"/>
+
+
+
+<!-- cornice -->
+<rect x="41" y="41" width="1058" height="559" fill="none" stroke="#000" stroke-width="2"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ZDEwZWY4NS1jM2E0LTQ5NWMtYjdkYy01Mjc2NTg4YmZlMTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJIiguEQ00IfkkQMRKHZLp8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0YmUyMmVjZi0xNmZlLTQxN2EtODc3Yy0xZTRmM2Y5NzdmOTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNori/Gg2yctYNjpkn2EsHBsgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg1kDGwJ3eTpYRQNN8HkIweAWsAHEFwnySV+mKUTbzQ5mkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaKVk3DIhssiGdx/aiOd7YkIAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYID4ngmlAUhiHIrnXQXpdLEYnJ87yi9ms21q9vmBODDhKZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVAGZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjlkMTBlZjg1LWMzYTQtNDk1Yy1iN2RjLTUyNzY1ODhiZmUxMy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZmZmQ0MTUwLThhZWEtNGMzMi04ODUxLWQ5OGFjYzNlNzI5YnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDWQMbAnd5OlhFA03weQjB4BawAcQXCfJJX6YpRNvNDmaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggQtzyhQk4ky+xC4WhPoXim8yCIHI7nzm/ngwhN5ocgUKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg/0AlGl2XctEosuwlm2nkF3yD8PHIxYZSS8gpzztoClV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEys0teKhXaX+NNjeQ3pvtdMPhiJuLlMKPO4KmYl/KuqswQHMipb8QTkqfDlILvGsnPY5+S3HkNExIIeamjKTuM=</c2pa:manifest></metadata></svg>
