@@ -53,18 +53,28 @@
                   linear-gradient(135deg, #072638 0%, #0277BD 100%);
     }
     .accordion-content {
-      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
-      max-height: 0;
+      interpolate-size: allow-keywords;   /* permette di animare fino a "auto"; dove manca si apre di colpo */
+      transition: height 0.3s ease-out, opacity 0.3s ease-out;
+      height: 0;
       opacity: 0;
       overflow: hidden;
     }
     .accordion-item.active .accordion-content {
-      max-height: 400px;
+      height: auto;   /* alta quanto il testo: anche una risposta lunghissima si vede tutta */
       opacity: 1;
     }
     .accordion-item.active .accordion-icon {
       transform: rotate(180deg);
     }
+    /* Un testo lasciato vuoto non occupa spazio */
+    [data-i18n]:not(th):empty { display: none; }   /* th: la colonna degli orari resta al suo posto */
+    /* Gli a capo scritti con Invio in modifica-testi.html si vedono anche nel sito */
+    p[data-i18n], li span[data-i18n] { white-space: pre-line; }
+    /* Distanza tra i blocchi: uguale in qualunque ordine vengano messi */
+    [data-elenco="percorso"] > [data-blocco] { margin-bottom: 3rem; }
+    [data-elenco="storia"] > [data-blocco] { margin-bottom: 4rem; }
+    [data-elenco="percorso"] > [data-blocco]:last-child,
+    [data-elenco="storia"] > [data-blocco]:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body class="bg-calce text-slate-800 font-sans antialiased selection:bg-limone-400 selection:text-capri-900">
@@ -75,27 +85,26 @@
       <div class="flex items-center justify-between h-16 sm:h-20">
         <!-- Logo -->
         <a href="#" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-capri-600 text-white flex items-center justify-center shadow-md group-hover:bg-capri-800 transition-colors">
-            <!-- Icona SVG Funicolare stilizzata -->
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 19L21 5"></path>
-              <path d="M7 16l2.5-6.5L15 7l2 5.5-5.5 3.5H7z" fill="currentColor" fill-opacity="0.2"></path>
-              <circle cx="10" cy="11.5" r="1"></circle>
-              <circle cx="14" cy="10" r="1"></circle>
-            </svg>
-          </div>
-          <div class="flex flex-col">
+          <!-- Il logo contiene gia' il nome: sul telefono sta da solo, dai 640 pixel in su ha accanto le due scritte -->
+          <img src="img/logo-funicolare.png" width="480" height="287" alt="Funicolare di Capri" class="h-12 sm:h-16 w-auto">
+          <div class="hidden sm:flex flex-col">
             <span class="font-serif font-bold text-lg sm:text-xl text-capri-900 leading-tight" data-i18n="brandName">Funicolare di Capri</span>
             <span class="text-[11px] font-medium uppercase tracking-wider text-capri-500" data-i18n="brandSub">Marina Grande ↔ Piazzetta</span>
           </div>
         </a>
 
         <!-- Navigazione Desktop -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-          <a href="#percorso" class="hover:text-capri-600 transition-colors" data-i18n="navRoute">Percorso</a>
-          <a href="#storia" class="hover:text-capri-600 transition-colors" data-i18n="navHistory">Storia & Galleria</a>
-          <a href="#orari-tariffe" class="hover:text-capri-600 transition-colors" data-i18n="navSchedule">Orari & Tariffe</a>
-          <a href="#faq" class="hover:text-capri-600 transition-colors" data-i18n="navFaq">FAQ</a>
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-7 mx-4 text-sm font-medium text-slate-600">
+          <div data-elenco="pagina" data-modello="argomento" class="contents"><!-- contents: le voci restano in fila con "Foto" -->
+          <a data-blocco="percorso" href="#percorso" class="hover:text-capri-600 transition-colors" data-i18n="navRoute">Percorso</a>
+          <a data-blocco="storia" href="#storia" class="hover:text-capri-600 transition-colors" data-i18n="navHistory">Storia & Galleria</a>
+          <a data-blocco="orari" href="#orari-tariffe" class="hover:text-capri-600 transition-colors" data-i18n="navSchedule">Orari & Tariffe</a>
+          <a data-blocco="faq" href="#faq" class="hover:text-capri-600 transition-colors" data-i18n="navFaq">FAQ</a>
+          <a data-blocco="argomento" href="#argomento" class="hover:text-capri-600 transition-colors" data-i18n="argomentoMenu"></a>
+          </div>
+          <!-- Foto ed editoriale: stanno fuori dall'elenco perche' sono altri file, quindi restano sempre ultimi -->
+          <a data-pagina="galleria.html" href="galleria.html" class="hover:text-capri-600 transition-colors" data-i18n="navFoto">Foto</a>
+          <a data-pagina="editoriale.html" href="editoriale.html" class="hover:text-capri-600 transition-colors" data-i18n="navEditoriale">Editoriale</a>
         </nav>
 
         <!-- Selettore Lingua & Menu Mobile -->
@@ -105,7 +114,7 @@
             <button id="btn-en" onclick="setLanguage('en')" class="px-3 py-1.5 text-xs font-bold rounded-full text-capri-800 hover:bg-capri-100 transition-all">EN</button>
           </div>
 
-          <button id="mobile-menu-btn" aria-label="Menu" class="md:hidden p-2 rounded-xl text-capri-900 hover:bg-capri-50 transition-colors">
+          <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2 rounded-xl text-capri-900 hover:bg-capri-50 transition-colors">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
             </svg>
@@ -114,18 +123,24 @@
       </div>
 
       <!-- Menu Mobile -->
-      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100">
-        <div class="flex flex-col gap-2 text-base font-medium text-slate-700">
-          <a href="#percorso" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navRoute">Percorso</a>
-          <a href="#storia" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navHistory">Storia & Galleria</a>
-          <a href="#orari-tariffe" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navSchedule">Orari & Tariffe</a>
-          <a href="#faq" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navFaq">FAQ</a>
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100">
+        <div data-elenco="pagina" data-modello="argomento" class="flex flex-col gap-2 text-base font-medium text-slate-700">
+          <a data-blocco="percorso" href="#percorso" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navRoute">Percorso</a>
+          <a data-blocco="storia" href="#storia" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navHistory">Storia & Galleria</a>
+          <a data-blocco="orari" href="#orari-tariffe" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navSchedule">Orari & Tariffe</a>
+          <a data-blocco="faq" href="#faq" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="navFaq">FAQ</a>
+          <a data-blocco="argomento" href="#argomento" class="px-3 py-2.5 rounded-xl hover:bg-capri-50 hover:text-capri-600" data-i18n="argomentoMenu"></a>
         </div>
+        <a data-pagina="galleria.html" href="galleria.html" class="block mt-2 px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-capri-50 hover:text-capri-600" data-i18n="navFoto">Foto</a>
+        <a data-pagina="editoriale.html" href="editoriale.html" class="block mt-2 px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-capri-50 hover:text-capri-600" data-i18n="navEditoriale">Editoriale</a>
       </div>
     </div>
   </header>
 
-  <main>
+  <!-- ORDINE DEGLI ARGOMENTI: data-elenco = nome dell'elenco in strutturaSito (testi.js),
+       data-blocco = nome di ogni elemento che si puo' spostare,
+       data-modello = elemento da copiare quando se ne aggiunge uno nuovo. -->
+  <main data-elenco="pagina" data-modello="argomento">
     <!-- 2. HERO SECTION -->
     <section class="hero-bg relative pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div class="max-w-6xl mx-auto relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
@@ -152,18 +167,28 @@
 
         <!-- TESTO HERO -->
         <div class="text-center lg:text-left">
-        <!-- Badge Stato Servizio Live Simulato -->
+        <!-- STATO DEL SERVIZIO: "attivo" o "chiuso" si sceglie in modifica-testi.html (statoServizio in testi.js).
+             Attivo: pallino verde e prossima corsa (simulata). Chiuso: pallino rosso e avviso degli autobus qui sotto. -->
         <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-white/95 backdrop-blur-md text-capri-900 px-4 py-2 rounded-full shadow-lg border border-white/50 mb-8">
           <span class="relative flex h-3 w-3">
             <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span id="status-dot" class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
           </span>
           <span id="service-status-text" class="text-xs sm:text-sm font-bold tracking-wide text-emerald-700 uppercase" data-i18n="statusActive">Servizio Attivo</span>
-          <span class="text-slate-300 hidden sm:inline">|</span>
-          <span class="text-xs sm:text-sm font-semibold text-capri-800">
+          <span data-solo-attivo class="text-slate-300 hidden sm:inline">|</span>
+          <span data-solo-attivo class="text-xs sm:text-sm font-semibold text-capri-800">
             <span data-i18n="nextDepartureLabel">Prossima corsa tra:</span>
             <span id="countdown-timer" class="font-mono font-bold text-capri-600 bg-capri-50 px-2 py-0.5 rounded-md ml-1">--:--</span>
           </span>
+        </div>
+
+        <!-- AVVISO AUTOBUS: si vede solo con il servizio chiuso; senza foto resta il solo testo -->
+        <div id="avviso-chiusura" class="bg-white text-capri-900 rounded-3xl shadow-lg overflow-hidden mb-8 text-left">
+          <img data-foto="avvisoFoto" alt="Autobus del servizio sostitutivo / Replacement bus" class="w-full max-h-72 object-cover" onerror="this.style.display='none'">
+          <div class="p-5 border-l-4 border-limone-400">
+            <p class="font-bold text-lg" data-i18n="avvisoTitle"></p>
+            <p class="mt-1 text-slate-600 whitespace-pre-line" data-i18n="avvisoText"></p>
+          </div>
         </div>
 
         <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight drop-shadow-sm mb-5" data-i18n="heroTitle">
@@ -193,7 +218,7 @@
     </section>
 
     <!-- 3. STAZIONI & PERCORSO -->
-    <section id="percorso" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="percorso" data-blocco="percorso" data-elenco="percorso" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2 block" data-i18n="routeEyebrow">Il Percorso</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="routeTitle">Due stazioni, un unico panorama</h2>
@@ -201,7 +226,7 @@
       </div>
 
       <!-- DISEGNO DAL PORTO: img/marina-grande-stilizzata.jpg (clic per ingrandire) + legenda (testi tradotti con data-i18n) -->
-      <div class="grid lg:grid-cols-5 gap-8 items-center bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 mb-12">
+      <div data-blocco="marina" class="grid lg:grid-cols-5 gap-8 items-center bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 mb-12">
         <figure class="lg:col-span-3">
           <a href="img/marina-grande-stilizzata.jpg" target="_blank" title="Ingrandisci / Enlarge">
             <img src="img/marina-grande-stilizzata.jpg" width="1901" height="839" class="w-full h-auto rounded-xl border border-slate-200"
@@ -211,11 +236,11 @@
         <div class="lg:col-span-2">
           <h3 class="font-serif text-2xl font-bold text-capri-900 mb-4" data-i18n="mapTitle">Dal traghetto alla funicolare</h3>
           <ol class="space-y-4 text-slate-700">
-            <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-capri-800 text-white font-bold flex items-center justify-center">1</span>
+            <li data-insieme class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-capri-800 text-white font-bold flex items-center justify-center">1</span>
               <span data-i18n="mapStep1">Scendi dal traghetto e percorri il molo verso terra.</span></li>
-            <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-capri-800 text-white font-bold flex items-center justify-center">2</span>
+            <li data-insieme class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-capri-800 text-white font-bold flex items-center justify-center">2</span>
               <span data-i18n="mapStep2">Alla fine del molo gira a destra: la biglietteria è all'angolo dell'edificio.</span></li>
-            <li class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-limone-400 text-capri-900 font-bold flex items-center justify-center">3</span>
+            <li data-insieme class="flex gap-3"><span class="shrink-0 w-8 h-8 rounded-full bg-limone-400 text-capri-900 font-bold flex items-center justify-center">3</span>
               <div>
                 <span data-i18n="mapStep3">Con il biglietto attraversa e prosegui sul lungomare fino all'arco bianco FUNICOLARE.</span>
               </div></li>
@@ -229,7 +254,7 @@
       </div>
 
       <!-- DISEGNO PIAZZETTA: img/piazzetta-stilizzata.jpg (clic per ingrandire) -->
-      <div class="grid lg:grid-cols-5 gap-8 items-center bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 mb-12">
+      <div data-blocco="piazzetta" class="grid lg:grid-cols-5 gap-8 items-center bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-8 mb-12">
         <figure class="lg:col-span-3">
           <a href="img/piazzetta-stilizzata.jpg" target="_blank" title="Ingrandisci / Enlarge">
             <img src="img/piazzetta-stilizzata.jpg" width="1872" height="1264" loading="lazy" class="w-full h-auto rounded-xl border border-slate-200"
@@ -244,7 +269,7 @@
       </div>
 
       <!-- Card a confronto delle Stazioni -->
-      <div class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-12">
+      <div data-blocco="stazioni" class="grid md:grid-cols-2 gap-6 sm:gap-8 mb-12">
         <!-- Stazione a Valle -->
         <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 hover:border-capri-300 transition-all">
           <div class="flex items-start justify-between gap-4 mb-5">
@@ -303,35 +328,35 @@
       </div>
 
       <!-- Striscia Dati Tecnici -->
-      <div class="bg-capri-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
-          <div>
+      <div data-blocco="dati" class="bg-capri-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+        <div data-elenco="dati" data-modello="statLength" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+          <div data-blocco="statLength">
             <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statLengthValue">663 m</div>
             <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statLength">Lunghezza tracciato</div>
           </div>
-          <div>
+          <div data-blocco="statElevation">
             <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statElevationValue">139 m</div>
             <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statElevation">Dislivello superato</div>
           </div>
-          <div>
+          <div data-blocco="statTime">
             <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statTimeValue">~4 min</div>
             <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statTime">Durata del viaggio</div>
           </div>
-          <div>
+          <div data-blocco="statSlope">
             <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statSlopeValue">~39%</div>
             <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statSlope">Pendenza massima</div>
           </div>
-          <div class="col-span-2 sm:col-span-1">
+          <div data-blocco="statYear" class="col-span-2 sm:col-span-1">
             <div class="text-2xl sm:text-3xl font-bold text-limone-400" data-i18n="statYearValue">1905</div>
-            <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statYear">Anno inaugurazione</div>
+            <div class="text-xs sm:text-sm text-capri-100 mt-1" data-i18n="statYear">Apertura al pubblico</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 3.5 NUOVA SEZIONE: STORIA & GALLERIA -->
-    <section id="storia" class="py-16 sm:py-20 bg-white border-t border-slate-200/80 px-4 sm:px-6 lg:px-8">
-      <div class="max-w-6xl mx-auto">
+    <section id="storia" data-blocco="storia" class="py-16 sm:py-20 bg-white border-t border-slate-200/80 px-4 sm:px-6 lg:px-8">
+      <div data-elenco="storia" class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2 block" data-i18n="historyEyebrow">Storia & Galleria</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="historyTitle">Oltre un secolo di viaggi su rotaia</h2>
@@ -339,7 +364,7 @@
         </div>
 
         <!-- Sottosezione: Capri e la nascita della Funicolare (Contesto Storico) -->
-        <div class="mb-16">
+        <div data-blocco="contesto" class="mb-16">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span class="inline-block bg-capri-50 text-capri-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-2" data-i18n="capriHistBadge">Il contesto dell'isola</span>
@@ -348,9 +373,9 @@
             <p class="text-sm text-slate-500 max-w-md" data-i18n="capriHistLead">Come un'isola un tempo inaccessibile è diventata il Salotto del Mondo grazie a una rivoluzione su rotaia.</p>
           </div>
 
-          <div class="grid md:grid-cols-3 gap-6">
+          <div data-elenco="epoche" data-modello="era1" class="grid md:grid-cols-3 gap-6">
             <!-- Epoca 1: Antica Roma -->
-            <div class="bg-calce rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:border-capri-300 transition-all flex flex-col justify-between">
+            <div data-blocco="era1" class="bg-calce rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:border-capri-300 transition-all flex flex-col justify-between">
               <div>
                 <div class="w-12 h-12 rounded-2xl bg-capri-50 text-capri-600 flex items-center justify-center mb-4">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -367,7 +392,7 @@
             </div>
 
             <!-- Epoca 2: Ottocento & Grand Tour -->
-            <div class="bg-calce rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:border-capri-300 transition-all flex flex-col justify-between">
+            <div data-blocco="era2" class="bg-calce rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:border-capri-300 transition-all flex flex-col justify-between">
               <div>
                 <div class="w-12 h-12 rounded-2xl bg-limone-100 text-amber-700 flex items-center justify-center mb-4">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -384,7 +409,7 @@
             </div>
 
             <!-- Epoca 3: Novecento & Icona Internazionale -->
-            <div class="bg-capri-900 text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-col justify-between">
+            <div data-blocco="era3" class="bg-capri-900 text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-col justify-between">
               <div>
                 <div class="w-12 h-12 rounded-2xl bg-white/10 text-limone-400 flex items-center justify-center mb-4">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -393,9 +418,7 @@
                 </div>
                 <span class="text-[11px] font-bold uppercase tracking-wider text-limone-400" data-i18n="era3Tag">1905 – Oggi</span>
                 <h4 class="font-serif text-xl font-bold text-white mt-1 mb-3" data-i18n="era3Title">Novecento & icona internazionale</h4>
-                <p class="text-sm text-capri-100 leading-relaxed" data-i18n="era3Desc">
-                  Nel 1905 l'ingegner Gioacchino Vella trasformò la lunga salita in un viaggio di 4 minuti. La Piazzetta divenne il «Salotto del Mondo» e la funicolare il simbolo della mobilità sostenibile per residenti e visitatori.
-                </p>
+                <p class="text-sm text-capri-100 leading-relaxed" data-i18n="era3Desc">Nel 1905 la funicolare progettata dall'ingegner Gioacchino Luigi Mellucci trasformò la lunga salita in un viaggio di pochi minuti. La Piazzetta divenne il «Salotto del Mondo» e la funicolare il simbolo della mobilità sostenibile per residenti e visitatori.</p>
               </div>
               <div class="mt-5 pt-4 border-t border-white/15 text-xs font-semibold text-limone-400" data-i18n="era3Foot">Accesso: 4 minuti su rotaia</div>
             </div>
@@ -403,76 +426,78 @@
         </div>
 
         <!-- Timeline Storica Interattiva -->
-        <div class="max-w-4xl mx-auto mb-16">
-          <div class="relative border-l-2 border-capri-100 pl-6 sm:pl-8 space-y-6">
+        <div data-blocco="tappe" class="max-w-4xl mx-auto mb-16">
+          <div data-elenco="tappe" data-modello="tl2" class="relative border-l-2 border-capri-100 pl-6 sm:pl-8 space-y-6">
             <!-- Tappa 1 -->
-            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+            <div data-blocco="tl1" class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
               <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-capri-600 border-4 border-white shadow"></span>
               <div class="flex items-center justify-between gap-4">
                 <div>
-                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl1Year">Primi del '900</span>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl1Year">1892 – Primi del '900</span>
                   <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl1Title">Le origini e la mulattiera</h3>
                 </div>
                 <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </div>
               <div class="timeline-body mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                <p data-i18n="tl1Desc">Prima della funicolare, l'unico modo per salire da Marina Grande al centro di Capri era percorrere a piedi o a dorso di mulo la ripida mulattiera lastricata (le scale di via Marina Grande). L'idea di un collegamento meccanizzato nacque per rispondere al crescente flusso turistico e migliorare la vita quotidiana degli isolani.</p>
+                <p data-i18n="tl1Desc">Prima della funicolare, per salire da Marina Grande al centro di Capri si andava a piedi o a dorso di mulo. Nel 1892 gli isolani, stanchi di quella fatica, formarono un comitato per costruire un impianto che unisse il porto alla Piazzetta. A realizzarlo fu poi una società creata apposta, la SIPPIC, che gestisce la funicolare ancora oggi.</p>
               </div>
             </div>
 
             <!-- Tappa 2 -->
-            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+            <div data-blocco="tl2" class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
               <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-capri-500 border-4 border-white shadow"></span>
               <div class="flex items-center justify-between gap-4">
                 <div>
-                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-capri-600 bg-capri-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl2Year">Ottobre 1905</span>
-                  <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl2Title">L'inaugurazione dell'ing. Gioacchino Vella</h3>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-capri-600 bg-capri-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl2Year">1905 – 1907</span>
+                  <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl2Title">L'apertura e l'inaugurazione</h3>
                 </div>
                 <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </div>
               <div class="timeline-body hidden mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                <p data-i18n="tl2Desc">Costruita su progetto dell'ingegnere Gioacchino Vella, la funicolare venne inaugurata nell'ottobre del 1905. Fu subito accolta come un capolavoro di ingegneria locale: riusciva a superare un dislivello di circa 139 metri in pochissimi minuti, collegando rapidamente il porto alla Piazzetta.</p>
+                <p class="whitespace-pre-line" data-i18n="tl2Desc">Progettata dall'ingegnere Gioacchino Luigi Mellucci e costruita dalla ditta Von Roll, la funicolare aprì al pubblico nel 1905 senza clamore; l'inaugurazione ufficiale arrivò due anni dopo, nel 1907. Superava 139 metri di dislivello in pochi minuti, con una corsa ogni mezz'ora. Nelle sue cabine capresi e forestieri si incontravano e facevano amicizia: per questo si parla di «miracolo sociale».
+
+Fonte: Wikipedia</p>
               </div>
             </div>
 
             <!-- Tappa 3 -->
-            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+            <div data-blocco="tl3" class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
               <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-capri-500 border-4 border-white shadow"></span>
               <div class="flex items-center justify-between gap-4">
                 <div>
-                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-capri-600 bg-capri-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl3Year">Secondo dopoguerra</span>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-capri-600 bg-capri-50 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl3Year">1958</span>
                   <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl3Title">Ammodernamenti e boom turistico</h3>
                 </div>
                 <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </div>
               <div class="timeline-body hidden mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                <p data-i18n="tl3Desc">Nel corso dei decenni l'impianto ha subito diversi interventi di rinnovamento per adeguarsi alle normative di sicurezza e all'aumento esponenziale dei passeggeri. Le vecchie carrozze in legno e ferro furono progressivamente sostituite da vetture più capienti e moderne.</p>
+                <p data-i18n="tl3Desc">Nel 1958 l'impianto fu ricostruito: le vecchie vetture a quattro ruote lasciarono il posto a vetture molto più grandi e fu sostituito anche il sistema di trazione, per accogliere il numero crescente di passeggeri.</p>
               </div>
             </div>
 
             <!-- Tappa 4 -->
-            <div class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
+            <div data-blocco="tl4" class="timeline-item group relative bg-calce border border-slate-200/80 rounded-2xl p-5 sm:p-6 cursor-pointer hover:border-capri-300 transition-all" onclick="toggleTimeline(this)">
               <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-limone-500 border-4 border-white shadow"></span>
               <div class="flex items-center justify-between gap-4">
                 <div>
-                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-limone-100 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl4Year">1990 – 2018 – Oggi</span>
+                  <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-limone-100 px-2.5 py-0.5 rounded-full mb-1" data-i18n="tl4Year">1991 – 2018 – Oggi</span>
                   <h3 class="font-serif text-xl font-bold text-capri-900" data-i18n="tl4Title">Le grandi revisioni e le vetture rosse</h3>
                 </div>
                 <svg class="timeline-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </div>
               <div class="timeline-body hidden mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-                <p data-i18n="tl4Desc">Dopo importanti revisioni tecniche nel 1990 e nel 2018, oggi l'impianto utilizza le iconiche vetture rosse climatizzate che trasportano centinaia di passeggeri all'ora tra gallerie, archi in pietra e terrazze affacciate sui limoneti.</p>
+                <p data-i18n="tl4Desc">Nel 1991 furono sostituiti di nuovo vetture e sistema di trazione. Nel 2018, con quattro mesi di lavori, sono stati cambiati i motori e rinnovate le due vetture, con il 20% di posti in più. Oggi le vetture rosse salgono tra gallerie, archi in pietra e terrazze affacciate sui limoneti.</p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Galleria Fotografica: foto vere in img/ + Lightbox (clic per ingrandire) -->
-        <div id="galleria" class="grid md:grid-cols-3 gap-6">
+        <div id="galleria" data-blocco="galleria" data-elenco="galleria" data-modello="gal2" class="grid md:grid-cols-3 gap-6">
           <!-- Card 1: ingresso oggi (img/ingresso-funicolare.jpg) -->
-          <div class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(0)">
+          <div data-blocco="gal1" class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(this)">
             <div class="relative aspect-[4/3] overflow-hidden bg-capri-900">
-              <img src="img/ingresso-funicolare.jpg" alt="L'ingresso della funicolare a Marina Grande" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
+              <img data-foto="gal1Foto" src="img/ingresso-funicolare.jpg" alt="L'ingresso della funicolare a Marina Grande" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
               <span class="absolute z-20 top-3 right-3 bg-white/90 backdrop-blur text-capri-900 text-[11px] font-bold px-2.5 py-1 rounded-full shadow">Zoom</span>
             </div>
             <div class="p-5">
@@ -481,9 +506,9 @@
           </div>
 
           <!-- Card 2: vettura rossa (img/vettura-rossa.jpg, da fornire) -->
-          <div class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(1)">
+          <div data-blocco="gal2" class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(this)">
             <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
-              <img src="img/vettura-rossa.jpg" alt="La vettura rossa della funicolare in salita verso la Piazzetta" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
+              <img data-foto="gal2Foto" src="img/vettura-rossa.jpg" alt="La vettura rossa della funicolare in salita verso la Piazzetta" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
               <span class="absolute top-3 left-3 bg-slate-900/80 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="gal2Badge">1905 – 1950</span>
             </div>
             <div class="p-5">
@@ -492,9 +517,9 @@
           </div>
 
           <!-- Card 3: cartolina d epoca (img/cartolina-funicolare-epoca.jpg) -->
-          <div class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(2)">
+          <div data-blocco="gal3" class="group bg-calce rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all cursor-pointer" onclick="openLightbox(this)">
             <div class="relative aspect-[4/3] overflow-hidden bg-capri-800">
-              <img src="img/cartolina-funicolare-epoca.jpg" alt="Cartolina d'epoca: la vettura esce dalla galleria" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
+              <img data-foto="gal3Foto" src="img/cartolina-funicolare-epoca.jpg" alt="Cartolina d'epoca: la vettura esce dalla galleria" loading="lazy" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'"><span class="absolute inset-0 -z-0 flex items-center justify-center text-white/70 text-sm">Foto in arrivo</span>
               <span class="absolute top-3 left-3 bg-capri-900/80 text-limone-400 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" data-i18n="gal3Badge">Cartolina</span>
             </div>
             <div class="p-5">
@@ -506,31 +531,24 @@
     </section>
 
     <!-- 4. ORARI & TARIFFE -->
-    <section id="orari-tariffe" class="py-16 sm:py-20 bg-capri-50/70 border-y border-capri-100/80 px-4 sm:px-6 lg:px-8">
+    <section id="orari-tariffe" data-blocco="orari" class="py-16 sm:py-20 bg-capri-50/70 border-y border-capri-100/80 px-4 sm:px-6 lg:px-8">
       <div class="max-w-5xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span class="text-xs font-bold uppercase tracking-widest text-capri-600 mb-2 block" data-i18n="scheduleEyebrow">Orari & Tariffe</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="scheduleTitle">Pianifica la tua salita</h2>
-          <p class="text-slate-600 text-base" data-i18n="scheduleSubtitle">Seleziona la stagione per visualizzare le fasce indicative delle corse e le tariffe principali.</p>
+          <p class="text-slate-600 text-base" id="sottotitolo-orari" data-i18n="scheduleSubtitle">Seleziona la stagione per visualizzare le fasce indicative delle corse e le tariffe principali.</p>
         </div>
 
-        <!-- Switch Stagione -->
-        <div class="flex justify-center mb-8">
-          <div class="inline-flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200">
-            <button id="season-summer" onclick="setSeason('summer')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-capri-600 text-white shadow-sm transition-all" data-i18n="seasonSummer">
-              Stagione Estiva
-            </button>
-            <button id="season-winter" onclick="setSeason('winter')" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-capri-900 transition-all" data-i18n="seasonWinter">
-              Stagione Invernale
-            </button>
-          </div>
+        <!-- PULSANTI DEGLI ORARI: li crea renderSchedule(), uno per ogni orario visibile. Con un solo orario spariscono -->
+        <div id="scelta-stagione" class="flex justify-center mb-8">
+          <div id="pulsanti-orari" class="inline-flex flex-wrap justify-center bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200"></div>
         </div>
 
         <div class="grid lg:grid-cols-5 gap-6">
           <!-- Tabella Orari (3 colonne) -->
-          <div class="lg:col-span-3 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+          <div id="riquadro-orari" class="lg:col-span-3 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
             <h3 class="font-serif text-xl font-bold text-capri-900 mb-4 flex items-center justify-between">
-              <span id="schedule-card-title" data-i18n="summerTitle">Orario Estivo (Aprile – Ottobre)</span>
+              <span id="schedule-card-title">Orario Estivo (Aprile – Ottobre)</span>
               <span class="text-xs font-sans font-semibold bg-capri-50 text-capri-600 px-3 py-1 rounded-full" id="schedule-freq">Ogni 10-15 min</span>
             </h3>
             <div class="overflow-x-auto">
@@ -553,25 +571,25 @@
           </div>
 
           <!-- Tariffe Indicative (2 colonne) -->
-          <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div id="riquadro-tariffe" class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 flex flex-col justify-between">
             <div>
               <h3 class="font-serif text-xl font-bold text-capri-900 mb-4" data-i18n="faresTitle">Tariffe Indicative</h3>
-              <ul class="space-y-4">
-                <li class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <ul data-elenco="tariffe" data-modello="fareLuggage" class="space-y-4">
+                <li data-blocco="fareSingle" class="flex items-center justify-between pb-3 border-b border-slate-100 last:pb-0 last:border-0">
                   <div>
                     <div class="font-semibold text-capri-900" data-i18n="fareSingle">Corsa singola</div>
                     <div class="text-xs text-slate-500" data-i18n="fareSingleSub">Adulti (non residenti)</div>
                   </div>
                   <span class="font-bold text-lg text-capri-600" data-i18n="fareSinglePrice">€ 2,40 – 2,50</span>
                 </li>
-                <li class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <li data-blocco="fareLuggage" class="flex items-center justify-between pb-3 border-b border-slate-100 last:pb-0 last:border-0">
                   <div>
                     <div class="font-semibold text-capri-900" data-i18n="fareLuggage">Bagagli ingombranti</div>
                     <div class="text-xs text-slate-500" data-i18n="fareLuggageSub">Valigie grandi oltre il formato cabina</div>
                   </div>
                   <span class="font-bold text-base text-capri-600" data-i18n="fareLuggagePrice">€ 2,40*</span>
                 </li>
-                <li class="flex items-center justify-between">
+                <li data-blocco="farePets" class="flex items-center justify-between pb-3 border-b border-slate-100 last:pb-0 last:border-0">
                   <div>
                     <div class="font-semibold text-capri-900" data-i18n="farePets">Animali domestici</div>
                     <div class="text-xs text-slate-500" data-i18n="farePetsSub">Con guinzaglio e museruola / trasportino</div>
@@ -604,14 +622,14 @@
     </section>
 
     <!-- 5. CONSIGLI PRATICI -->
-    <section id="consigli" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <section id="consigli" data-blocco="consigli" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2 block" data-i18n="tipsEyebrow">Consigli Pratici</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900 mb-3" data-i18n="tipsTitle">Tutto quello che serve prima di partire</h2>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+      <div data-elenco="consigli" data-modello="tip1" class="grid md:grid-cols-3 gap-6">
+        <div data-blocco="tip1" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
           <div class="w-12 h-12 rounded-2xl bg-capri-50 text-capri-600 flex items-center justify-center mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
@@ -623,7 +641,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+        <div data-blocco="tip2" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
           <div class="w-12 h-12 rounded-2xl bg-limone-100 text-amber-700 flex items-center justify-center mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
@@ -635,7 +653,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+        <div data-blocco="tip3" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
           <div class="w-12 h-12 rounded-2xl bg-terracotta-50 text-terracotta-500 flex items-center justify-center mb-4">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
@@ -650,16 +668,16 @@
     </section>
 
     <!-- 6. FAQ ACCORDION -->
-    <section id="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200/80 px-4 sm:px-6 lg:px-8">
+    <section id="faq" data-blocco="faq" class="py-16 sm:py-20 bg-white border-t border-slate-200/80 px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl mx-auto">
         <div class="text-center mb-12">
           <span class="text-xs font-bold uppercase tracking-widest text-capri-600 mb-2 block" data-i18n="navFaq">FAQ</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900" data-i18n="faqTitle">Domande Frequenti</h2>
         </div>
 
-        <div class="space-y-4">
+        <div data-elenco="faq" data-modello="faq1" class="space-y-4">
           <!-- FAQ 1 -->
-          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+          <div data-blocco="faq1" class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
             <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
               <span data-i18n="faq1Q">Dove si comprano i biglietti della funicolare?</span>
               <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -672,7 +690,7 @@
           </div>
 
           <!-- FAQ 2 -->
-          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+          <div data-blocco="faq2" class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
             <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
               <span data-i18n="faq2Q">Posso portare bagagli grandi o valigie?</span>
               <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -685,7 +703,7 @@
           </div>
 
           <!-- FAQ 3 -->
-          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+          <div data-blocco="faq3" class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
             <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
               <span data-i18n="faq3Q">Gli animali domestici sono ammessi?</span>
               <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -698,7 +716,7 @@
           </div>
 
           <!-- FAQ 4 -->
-          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+          <div data-blocco="faq4" class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
             <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
               <span data-i18n="faq4Q">La funicolare è accessibile con passeggini o sedie a rotelle?</span>
               <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -711,7 +729,7 @@
           </div>
 
           <!-- FAQ 5 -->
-          <div class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
+          <div data-blocco="faq5" class="accordion-item border border-slate-200 rounded-2xl overflow-hidden bg-calce">
             <button class="accordion-trigger w-full flex items-center justify-between p-5 text-left font-bold text-capri-900 hover:bg-capri-50/50 transition-colors">
               <span data-i18n="faq5Q">Cosa succede in caso di maltempo o chiusura serale?</span>
               <svg class="accordion-icon w-5 h-5 text-capri-600 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -724,6 +742,42 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- MODELLI: vengono copiati per ogni argomento, banner o foto aggiunti con modifica-testi.html.
+         Non si vedono mai da soli, perche' i loro nomi non compaiono nell'ordine della pagina.
+         data-foto = nome della foto e data-link = nome dell'indirizzo in testi.js; se sono vuoti non compaiono. -->
+    <section id="argomento" data-blocco="argomento" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500 mb-2 block" data-i18n="argomentoEyebrow"></span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-capri-900" data-i18n="argomentoTitle"></h2>
+      </div>
+      <img data-foto="argomentoFoto" alt="" loading="lazy" class="w-full h-auto rounded-3xl shadow-sm mb-8" onerror="this.style.display='none'">
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed whitespace-pre-line" data-i18n="argomentoText"></p>
+      <div class="text-center mt-8">
+        <a data-link="argomentoLink" data-i18n="argomentoButton" class="inline-flex items-center justify-center bg-limone-400 hover:bg-limone-500 text-capri-900 font-bold px-8 py-4 rounded-2xl shadow-lg transition-all text-base"></a>
+      </div>
+    </section>
+
+    <!-- Modello di BANNER: riquadro largo con titolo e pulsante; la foto fa da sfondo, senza foto resta blu -->
+    <section id="banner" data-blocco="banner" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="relative overflow-hidden rounded-3xl bg-capri-800 text-white shadow-lg">
+        <img data-foto="bannerFoto" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+        <div class="absolute inset-0 bg-capri-900/60"></div><!-- velo scuro: il testo si legge su qualunque foto -->
+        <div class="relative flex flex-col items-center text-center gap-5 px-6 py-12 sm:py-16">
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold" data-i18n="bannerTitle"></h2>
+          <p class="text-base sm:text-lg max-w-2xl whitespace-pre-line" data-i18n="bannerText"></p>
+          <a data-link="bannerLink" data-i18n="bannerButton" class="inline-flex items-center justify-center bg-limone-400 hover:bg-limone-500 text-capri-900 font-bold px-8 py-4 rounded-2xl shadow-lg transition-all text-base"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modello di FOTO: immagine intera con didascalia; se c'e' un link la foto si puo' cliccare -->
+    <section id="foto" data-blocco="foto" class="py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <figure class="text-center">
+        <a data-link="fotoLink"><img data-foto="fotoFoto" alt="" loading="lazy" class="max-w-full max-h-[80vh] mx-auto rounded-3xl shadow-sm" onerror="this.style.display='none'"></a>
+        <figcaption class="mt-3 text-sm text-slate-600" data-i18n="fotoCap"></figcaption>
+      </figure>
     </section>
   </main>
 
@@ -739,13 +793,18 @@
       <div class="text-sm space-y-1 text-capri-100/80">
         <p><strong class="text-white" data-i18n="footerAddressLabel">Indirizzo valle:</strong> <span data-i18n="footerAddress">Via Cristoforo Colombo, 14 — Capri</span></p>
         <p><strong class="text-white" data-i18n="footerInfoLabel">Info & Recapiti:</strong> <span data-i18n="footerPhone">+39 081 000 0000 (segnaposto)</span></p>
-        <p><strong class="text-white">Email:</strong> <span data-i18n="footerEmail">info@esempio-funicolarecapri.it</span></p>
+        <p data-insieme><strong class="text-white">Email:</strong> <span data-i18n="footerEmail">info@esempio-funicolarecapri.it</span></p>
       </div>
     </div>
     <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-capri-100/60">
       <p data-i18n="footerPrototype">Prototipo illustrativo non ufficiale realizzato a scopo dimostrativo. Orari e tariffe sono indicativi e soggetti a verifica presso il gestore locale.</p>
-      <p data-i18n="footerCopyright">© 2026 Funicolare di Capri (Demo)</p>
+      <p data-i18n="footerAutore">© 2026 D.F. Projects. Articoli, video e immagini di terzi appartengono ai rispettivi proprietari.</p>
     </div>
+    <!-- INFORMATIVA COOKIE: si apre con un clic; i testi sono in testi.js (cookieTitle, cookieText) -->
+    <details id="cookie" data-insieme class="max-w-6xl mx-auto pt-4 text-xs text-capri-100/80">
+      <summary class="cursor-pointer w-fit hover:text-white" data-i18n="cookieTitle">Cookie e privacy</summary>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed whitespace-pre-line" data-i18n="cookieText"></p>
+    </details>
   </footer>
 
   <!-- LIGHTBOX MODALE GALLERIA -->
@@ -770,8 +829,137 @@
     //   testi.fareSingle.it
     const testi = Object.assign({}, ...Object.values(testiSito));
 
+    // TESTI NASCOSTI con il pulsante "Nascondi" di modifica-testi.html: per la pagina e' come se fossero vuoti.
+    // Esempio: testiNascosti = ["heroSubtitle"] -> la frase sotto il titolo non si vede, ma in testi.js resta.
+    const testiNascosti = strutturaSito.testiNascosti || [];
+    testiNascosti.forEach(chiave => testi[chiave] = { it: '', en: '', file: '', link: '' });
+
+    // ORDINE DEGLI ARGOMENTI, letto da strutturaSito in testi.js. Esempio:
+    //   consigli: { ordine: ["tip3", "tip1", "tipNuovo1"], nascosti: ["tip1"] }
+    //   -> si vedono, in quest'ordine, tip3 e tipNuovo1.
+    // tipNuovo1 non esiste nella pagina: si copia il modello (tip1) e si cambiano i nomi
+    // al suo interno, per esempio data-i18n="tip1Title" diventa "tipNuovo1Title".
+    // Il modello e' il blocco con il nome che precede "Nuovo" (bannerNuovo1 -> banner);
+    // se non esiste (tipNuovo1 -> tip) si usa quello indicato in data-modello.
+    // Questo passo va prima degli altri, che lavorano sulla pagina gia' completa.
+    document.querySelectorAll('[data-elenco]').forEach(contenitore => {
+      const { ordine, nascosti } = strutturaSito[contenitore.dataset.elenco];
+      const blocchi = {};
+      for (const figlio of contenitore.children) {
+        if (figlio.dataset.blocco) blocchi[figlio.dataset.blocco] = figlio;
+      }
+
+      const blocchiVisibili = [];
+      ordine.filter(nome => !nascosti.includes(nome)).forEach(nome => {
+        if (blocchi[nome]) {
+          blocchiVisibili.push(blocchi[nome]);
+        } else if (nome.includes('Nuovo')) {
+          const tipo = nome.split('Nuovo')[0];
+          const nomeModello = blocchi[tipo] ? tipo : contenitore.dataset.modello;
+          const copia = blocchi[nomeModello].cloneNode(true);
+          [copia, ...copia.querySelectorAll('*')].forEach(elemento => {
+            ['id', 'href', 'data-blocco', 'data-i18n', 'data-foto', 'data-link'].forEach(attributo => {
+              const valore = elemento.getAttribute(attributo);
+              if (valore) elemento.setAttribute(attributo, valore.replace(nomeModello, nome));
+            });
+            // La descrizione della foto del modello non vale per la foto nuova
+            if (elemento.dataset.foto) { elemento.alt = ''; elemento.style.display = ''; }
+          });
+          blocchiVisibili.push(copia);
+        }
+        // Altrimenti il blocco qui non c'e': per esempio "consigli" non ha una voce nel menu
+      });
+
+      Object.values(blocchi).forEach(blocco => blocco.remove());
+      contenitore.append(...blocchiVisibili);
+    });
+
+    // SERVIZIO ATTIVO O CHIUSO. Esempio: statoServizio = { scelta: "chiuso" }
+    //   -> scritta statusClosed in rosso, niente prossima corsa, avviso degli autobus visibile.
+    // Con qualunque altro valore il servizio e' attivo e l'avviso si toglie dalla pagina.
+    const servizioChiuso = testi.statoServizio?.scelta === 'chiuso';
+    if (servizioChiuso) {
+      const scrittaStato = document.getElementById('service-status-text');
+      scrittaStato.dataset.i18n = 'statusClosed';
+      scrittaStato.classList.replace('text-emerald-700', 'text-red-700');
+      document.getElementById('status-dot').classList.replace('bg-emerald-500', 'bg-red-600');
+      document.getElementById('status-ping').remove();
+    } else {
+      document.getElementById('avviso-chiusura').remove();
+    }
+    // La prossima corsa sparisce anche nascondendo la sua scritta
+    if (servizioChiuso || testiNascosti.includes('nextDepartureLabel')) {
+      document.querySelectorAll('[data-solo-attivo]').forEach(elemento => elemento.style.display = 'none');
+    }
+
+    // ORARI DA MOSTRARE, nell'ordine di tabelleOrari in testi.js. Esempio:
+    //   tabelleOrari: { ordine: ["summer", "winter", "orarioNuovo1"], nascosti: ["summer"] }
+    //   -> due pulsanti: orario invernale e orario nuovo; si apre il primo.
+    // Con un solo orario non servono i pulsanti; senza orari le tariffe occupano tutta la larghezza.
+    const tabelleOrari = strutturaSito.tabelleOrari || { ordine: ['summer', 'winter'], nascosti: [] };
+    const orariVisibili = tabelleOrari.ordine.filter(nome => !tabelleOrari.nascosti.includes(nome)
+      && (testi[nome + 'Title']?.it || testi[nome + 'Tab']?.it));      // un orario appena aggiunto e senza titolo non compare
+    if (orariVisibili.length < 2) {
+      document.getElementById('scelta-stagione').remove();
+      document.getElementById('sottotitolo-orari').dataset.i18n = 'scheduleSubtitleUnica';
+    }
+    if (orariVisibili.length === 0) {
+      document.getElementById('riquadro-orari').remove();
+      document.getElementById('sottotitolo-orari').remove();
+      document.getElementById('riquadro-tariffe').classList.replace('lg:col-span-2', 'lg:col-span-5');
+    }
+
+    // Foto scelte in testi.js: gal1Foto = { file: "img/ingresso-funicolare.jpg" }
+    document.querySelectorAll('[data-foto]').forEach(foto => {
+      const file = testi[foto.dataset.foto]?.file;
+      if (file) foto.setAttribute('src', file); else foto.remove();
+      // Descrizione per chi non vede la foto: la didascalia (gal1Foto -> gal1Cap), senza eventuali link
+      const didascalia = testi[foto.dataset.foto.replace(/Foto$/, 'Cap')]?.it;
+      if (!foto.alt && didascalia) foto.alt = didascalia.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+    });
+
+    // Da' l'indirizzo a un link. Risponde false se manca o se porta a un argomento nascosto.
+    //   collega(link, "https://www.capri.it")  si apre in una scheda nuova
+    //   collega(link, "#faq")                  scorre fino alle domande
+    function collega(link, indirizzo) {
+      if (!indirizzo) return false;
+      if (/^#./.test(indirizzo) && !document.getElementById(indirizzo.slice(1))) return false;
+      link.setAttribute('href', indirizzo);
+      if (!/^(#|mailto:|tel:)/i.test(indirizzo)) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+      return true;
+    }
+
+    // Link scelti in testi.js: bannerNuovo1Link = { link: "https://..." }, e link interni alla pagina.
+    // Quelli senza destinazione si tolgono; se contengono una foto, la foto resta.
+    document.querySelectorAll('a[data-link], a[href^="#"]').forEach(link => {
+      const indirizzo = link.dataset.link ? testi[link.dataset.link]?.link : link.getAttribute('href');
+      if (!collega(link, indirizzo)) link.replaceWith(...link.querySelectorAll('img'));
+    });
+
     let currentLang = 'it';
-    let currentSeason = 'summer';
+    let orarioAperto = orariVisibili[0];   // esempio: "summer"; vuoto se gli orari sono tutti nascosti
+
+    // Scrive un testo nella lingua scelta (se manca l'inglese, in italiano) e crea i link al suo interno.
+    // Esempio: "Compra il [biglietto](https://www.sito.it) qui" -> "biglietto" diventa cliccabile.
+    function scriviTesto(elemento, chiave) {
+      const testo = testi[chiave][currentLang] || testi[chiave].it;
+      // split divide in gruppi di tre: testo normale, parole del link, indirizzo, testo normale...
+      const pezzi = testo.split(/\[([^\]]+)\]\(([^)\s]+)\)/);
+      elemento.textContent = '';
+      for (let i = 0; i < pezzi.length; i += 3) {
+        if (pezzi[i]) elemento.append(pezzi[i]);
+        if (i + 1 === pezzi.length) break;
+        const link = document.createElement('a');
+        link.textContent = pezzi[i + 1];
+        link.className = 'underline font-semibold hover:opacity-75';
+        link.addEventListener('click', evento => evento.stopPropagation());   // non apre la foto o la tappa che lo contiene
+        // Dentro un pulsante, o senza destinazione, restano le sole parole
+        elemento.append(!elemento.closest('a, button') && collega(link, pezzi[i + 2]) ? link : pezzi[i + 1]);
+      }
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -791,47 +979,54 @@
       // Applica traduzioni
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (testi[key]) el.textContent = testi[key][lang];
+        if (testi[key]) scriviTesto(el, key);
       });
 
-      renderSchedule();
-    }
-
-    function setSeason(season) {
-      currentSeason = season;
-      const btnSummer = document.getElementById('season-summer');
-      const btnWinter = document.getElementById('season-winter');
-
-      if (season === 'summer') {
-        btnSummer.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-capri-600 text-white shadow-sm transition-all";
-        btnWinter.className = "px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-capri-900 transition-all";
-      } else {
-        btnWinter.className = "px-5 py-2.5 rounded-xl text-sm font-bold bg-capri-600 text-white shadow-sm transition-all";
-        btnSummer.className = "px-5 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:text-capri-900 transition-all";
-      }
+      // La pagina foto si apre nella stessa lingua: galleria.html?lingua=en
+      document.querySelectorAll('[data-pagina]').forEach(link => link.href = link.dataset.pagina + '?lingua=' + lang);
 
       renderSchedule();
     }
 
+    // Crea i pulsanti e la tabella dell'orario aperto. I testi iniziano con il suo nome:
+    //   summerTab (pulsante), summerTitle, summerFreq, summerRiga1Giorno, summerRiga1Prima, summerRiga1Ultima
     function renderSchedule() {
-      const titleEl = document.getElementById('schedule-card-title');
-      const freqEl = document.getElementById('schedule-freq');
+      if (!orarioAperto) return;
+
+      document.getElementById('pulsanti-orari')?.replaceChildren(...orariVisibili.map(nome => {
+        const pulsante = document.createElement('button');
+        pulsante.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition-all '
+          + (nome === orarioAperto ? 'bg-capri-600 text-white shadow-sm' : 'text-slate-600 hover:text-capri-900');
+        pulsante.setAttribute('aria-pressed', nome === orarioAperto);
+        scriviTesto(pulsante, testi[nome + 'Tab']?.it ? nome + 'Tab' : nome + 'Title');   // senza scritta propria si usa il titolo
+        pulsante.addEventListener('click', () => {
+          orarioAperto = nome;
+          renderSchedule();
+          document.querySelector('#pulsanti-orari [aria-pressed=true]').focus();
+        });
+        return pulsante;
+      }));
+
+      const frequenza = document.getElementById('schedule-freq');
+      scriviTesto(document.getElementById('schedule-card-title'), orarioAperto + 'Title');
+      scriviTesto(frequenza, orarioAperto + 'Freq');
+      frequenza.style.display = frequenza.textContent ? '' : 'none';
+
+      // Righe nell'ordine di strutturaSito; una riga con il giorno vuoto non viene mostrata.
+      // Elenco delle righe: righeEstate, righeInverno e, per gli orari nuovi, righe_orarioNuovo1
       const tbody = document.getElementById('schedule-tbody');
-
-      // Le chiavi iniziano con la stagione: summerTitle, summerFreq, summerRiga1Giorno...
-      titleEl.textContent = testi[currentSeason + 'Title'][currentLang];
-      freqEl.textContent = testi[currentSeason + 'Freq'][currentLang];
-
-      // Tre righe per stagione; una riga con il giorno vuoto non viene mostrata
       tbody.innerHTML = '';
       const stileCelle = { Giorno: 'py-3.5 pr-4', Prima: 'py-3.5 px-2 text-capri-800', Ultima: 'py-3.5 pl-2 font-bold text-capri-600' };
-      for (let numero = 1; numero <= 3; numero++) {
-        if (!testi[currentSeason + 'Riga' + numero + 'Giorno'][currentLang]) continue;
+      const nomeElencoRighe = { summer: 'righeEstate', winter: 'righeInverno' }[orarioAperto] || 'righe_' + orarioAperto;
+      const { ordine, nascosti } = strutturaSito[nomeElencoRighe];
+      for (const nomeRiga of ordine) {   // esempio: "summerRiga1"
+        const giorno = testi[nomeRiga + 'Giorno'];
+        if (nascosti.includes(nomeRiga) || !(giorno[currentLang] || giorno.it)) continue;
         const riga = tbody.insertRow();
         for (const colonna in stileCelle) {
           const cella = riga.insertCell();
           cella.className = stileCelle[colonna];
-          cella.textContent = testi[currentSeason + 'Riga' + numero + colonna][currentLang];
+          scriviTesto(cella, nomeRiga + colonna);
         }
       }
     }
@@ -868,23 +1063,19 @@
     }
 
     // Lightbox Galleria
-    const galleryCaptions = [
-      { key: 'gal1Cap' },
-      { key: 'gal2Cap' },
-      { key: 'gal3Cap' }
-    ];
-
-    function openLightbox(index) {
+    function openLightbox(card) {
       const modal = document.getElementById('lightbox-modal');
       const media = document.getElementById('lightbox-media');
       const caption = document.getElementById('lightbox-caption');
-      const cards = document.querySelectorAll('#galleria > div');   // solo le card della galleria
       // copia la foto della card cliccata e la mostra intera dentro la finestra
-      const fotoGrande = cards[index].querySelector('img').cloneNode(true);
-      fotoGrande.className = 'w-full h-full object-contain';
       media.innerHTML = '';
-      media.appendChild(fotoGrande);
-      caption.textContent = testi[galleryCaptions[index].key][currentLang];
+      const foto = card.querySelector('img');
+      if (foto) {   // una card nuova puo' non avere ancora la foto
+        const fotoGrande = foto.cloneNode(true);
+        fotoGrande.className = 'w-full h-full object-contain';
+        media.appendChild(fotoGrande);
+      }
+      caption.textContent = card.querySelector('[data-i18n$="Cap"]').textContent;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -906,8 +1097,21 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Inizializzazione: setLanguage scrive nella pagina i testi di testi.js
-    setLanguage('it');
+    // Inizializzazione: setLanguage scrive nella pagina i testi di testi.js.
+    // Tornando dalla pagina foto la lingua e' nell'indirizzo: index.html?lingua=en
+    setLanguage(new URLSearchParams(location.search).get('lingua') === 'en' ? 'en' : 'it');
+
+    // Toglie dalla pagina lo spazio dei testi nascosti e cio' che, senza di loro, resterebbe vuoto.
+    // Esempio: nascosto "ctaHistory" sparisce tutto il pulsante, non solo la scritta.
+    // data-insieme = blocco che non ha senso senza quel testo (il passo 2 con il suo numero, una domanda con la risposta).
+    testiNascosti.forEach(chiave => document.querySelectorAll('[data-i18n="' + chiave + '"]').forEach(elemento => {
+      if (elemento.closest('table')) return;           // una colonna resta al suo posto, solo senza scritta
+      let daTogliere = elemento.closest('[data-insieme], .accordion-item') || elemento;
+      while (daTogliere.parentElement !== document.body && !daTogliere.parentElement.innerText.trim()
+             && !daTogliere.parentElement.querySelector('img, video')) daTogliere = daTogliere.parentElement;
+      daTogliere.style.display = 'none';
+    }));
+
     updateCountdown();
     setInterval(updateCountdown, 1000);
   </script>

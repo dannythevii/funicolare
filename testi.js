@@ -2,6 +2,7 @@
 // Si modifica con modifica-testi.html (doppio clic) oppure a mano con il Blocco note.
 // A mano: cambia solo cio' che sta tra virgolette dopo "it" e "en".
 // Esempio:  "it": "Entrata qui"   diventa   "it": "Ingresso qui"
+// Link dentro un testo:  "it": "Compra il [biglietto](https://www.sito.it) qui"
 // Le virgolette dentro un testo si scrivono \"cosi'\". Salvare in UTF-8.
 const testiSito = {
   "Testata e menu": {
@@ -28,6 +29,38 @@ const testiSito = {
     "navFaq": {
       "it": "FAQ",
       "en": "FAQ"
+    },
+    "navFoto": {
+      "it": "Foto",
+      "en": "Photos"
+    },
+    "navEditoriale": {
+      "it": "Editoriale",
+      "en": "Stories"
+    }
+  },
+  "Stato del servizio": {
+    "statoServizio": {
+      "scelta": "attivo"
+    },
+    "statusActive": {
+      "it": "Servizio Attivo",
+      "en": "Service Active"
+    },
+    "statusClosed": {
+      "it": "Chiuso per ordinaria manutenzione",
+      "en": "Closed for routine maintenance"
+    },
+    "avvisoTitle": {
+      "it": "È attivo il servizio sostitutivo con autobus",
+      "en": "A replacement bus service is running"
+    },
+    "avvisoText": {
+      "it": "Gli autobus collegano Marina Grande e Capri centro fino alla riapertura della funicolare.",
+      "en": "Buses connect Marina Grande and Capri town centre until the funicular reopens."
+    },
+    "avvisoFoto": {
+      "file": ""
     }
   },
   "In alto: foto e titolo": {
@@ -38,10 +71,6 @@ const testiSito = {
     "photoCaption": {
       "it": "Marina Grande: sbarcati dal traghetto, cerca l'arco bianco con la scritta FUNICOLARE accanto al Bar Aprea.",
       "en": "Marina Grande: once off the ferry, look for the white arch marked FUNICOLARE next to Bar Aprea."
-    },
-    "statusActive": {
-      "it": "Servizio Attivo",
-      "en": "Service Active"
     },
     "nextDepartureLabel": {
       "it": "Prossima corsa tra:",
@@ -154,8 +183,8 @@ const testiSito = {
       "en": "Piazza Umberto I — 80073 Capri (NA)"
     },
     "summitDesc": {
-      "it": "Sbocca direttamente accanto alla celebre Piazzetta e alla terrazza panoramica. A pochi passi partono i bus verso Anacapri e Marina Piccola.",
-      "en": "Opens right next to the iconic Piazzetta and panoramic terrace. Local buses to Anacapri and Marina Piccola depart nearby."
+      "it": "Sbocca direttamente accanto alla celebre Piazzetta e alla terrazza panoramica. A pochi passi partono i bus verso Anacapri e Marina Piccola con la soc. ATC - Azienda Trasporti Campana.",
+      "en": "Opens right next to the iconic Piazzetta and panoramic terrace. Local buses to Anacapri and Marina Piccola depart nearby  with soc. ATC - Azienda Trasporti Campana."
     },
     "summitHours": {
       "it": "06:30 – 21:20*",
@@ -200,11 +229,11 @@ const testiSito = {
       "en": "1905"
     },
     "statYear": {
-      "it": "Anno inaugurazione",
-      "en": "Inaugurated"
+      "it": "Apertura al pubblico",
+      "en": "Opened to the public"
     }
   },
-  "Storia: titolo e contesto": {
+  "Storia: titolo": {
     "historyEyebrow": {
       "it": "Storia & Galleria",
       "en": "History & Gallery"
@@ -216,7 +245,9 @@ const testiSito = {
     "historySubtitle": {
       "it": "Dalle antiche mulattiere di Marina Grande alle moderne vetture rosse climatizzate: scopri le tappe principali dell'impianto.",
       "en": "From ancient mule tracks at Marina Grande to modern air-conditioned red carriages: discover the milestones of Capri's funicular."
-    },
+    }
+  },
+  "Storia: contesto": {
     "capriHistBadge": {
       "it": "Il contesto dell'isola",
       "en": "The island context"
@@ -270,8 +301,8 @@ const testiSito = {
       "en": "20th Century & Global Icon"
     },
     "era3Desc": {
-      "it": "Nel 1905 l'ingegner Gioacchino Vella trasformò la lunga salita in un viaggio di 4 minuti. La Piazzetta divenne il «Salotto del Mondo» e la funicolare il simbolo della mobilità sostenibile per residenti e visitatori.",
-      "en": "In 1905 engineer Gioacchino Vella turned a slow climb into a 4-minute ride. The Piazzetta became the 'Living Room of the World' and the funicular a symbol of sustainable mobility for residents and visitors."
+      "it": "Nel 1905 la funicolare progettata dall'ingegner Gioacchino Luigi Mellucci trasformò la lunga salita in un viaggio di pochi minuti. La Piazzetta divenne il «Salotto del Mondo» e la funicolare il simbolo della mobilità sostenibile per residenti e visitatori.",
+      "en": "In 1905 the funicular designed by engineer Gioacchino Luigi Mellucci turned a slow climb into a ride of just a few minutes. The Piazzetta became the 'Living Room of the World' and the funicular a symbol of sustainable mobility for residents and visitors."
     },
     "era3Foot": {
       "it": "Accesso: 4 minuti su rotaia",
@@ -280,52 +311,52 @@ const testiSito = {
   },
   "Storia: tappe": {
     "tl1Year": {
-      "it": "Primi del '900",
-      "en": "Early 1900s"
+      "it": "1892 – Primi del '900",
+      "en": "1892 – Early 1900s"
     },
     "tl1Title": {
       "it": "Le origini e la mulattiera",
       "en": "Origins & the mule track"
     },
     "tl1Desc": {
-      "it": "Prima della funicolare, l'unico modo per salire da Marina Grande al centro di Capri era percorrere a piedi o a dorso di mulo la ripida mulattiera lastricata (le scale di via Marina Grande). L'idea di un collegamento meccanizzato nacque per rispondere al crescente flusso turistico e migliorare la vita quotidiana degli isolani.",
-      "en": "Before the funicular, the only way up from Marina Grande to Capri town was on foot or by mule along the steep stone steps. A mechanized link was envisioned to serve growing tourism and daily island life."
+      "it": "Prima della funicolare, per salire da Marina Grande al centro di Capri si andava a piedi o a dorso di mulo. Nel 1892 gli isolani, stanchi di quella fatica, formarono un comitato per costruire un impianto che unisse il porto alla Piazzetta. A realizzarlo fu poi una società creata apposta, la SIPPIC, che gestisce la funicolare ancora oggi.",
+      "en": "Before the funicular, the way up from Marina Grande to Capri town was on foot or by mule. In 1892 the islanders, tired of the climb, formed a committee to build a line linking the port with the Piazzetta. It was then built by a company set up for the purpose, SIPPIC, which still runs the funicular today."
     },
     "tl2Year": {
-      "it": "Ottobre 1905",
-      "en": "October 1905"
+      "it": "1905 – 1907",
+      "en": "1905 – 1907"
     },
     "tl2Title": {
-      "it": "L'inaugurazione dell'ing. Gioacchino Vella",
-      "en": "Inauguration by eng. Gioacchino Vella"
+      "it": "L'apertura e l'inaugurazione",
+      "en": "Opening and inauguration"
     },
     "tl2Desc": {
-      "it": "Costruita su progetto dell'ingegnere Gioacchino Vella, la funicolare venne inaugurata nell'ottobre del 1905. Fu subito accolta come un capolavoro di ingegneria locale: riusciva a superare un dislivello di circa 139 metri in pochissimi minuti, collegando rapidamente il porto alla Piazzetta.",
-      "en": "Designed by engineer Gioacchino Vella, the funicular opened in October 1905. It was hailed as a feat of local engineering, climbing roughly 139 meters in just a few minutes."
+      "it": "Progettata dall'ingegnere Gioacchino Luigi Mellucci e costruita dalla ditta Von Roll, la funicolare aprì al pubblico nel 1905 senza clamore; l'inaugurazione ufficiale arrivò due anni dopo, nel 1907. Superava 139 metri di dislivello in pochi minuti, con una corsa ogni mezz'ora. Nelle sue cabine capresi e forestieri si incontravano e facevano amicizia: per questo si parla di «miracolo sociale».\n\nFonte: [Wikipedia](https://it.wikipedia.org/wiki/Funicolare_di_Capri)",
+      "en": "Designed by engineer Gioacchino Luigi Mellucci and built by Von Roll, the funicular quietly opened to the public in 1905; the official inauguration came two years later, in 1907. It climbed 139 meters in a few minutes, with a ride every half hour. Islanders and visitors met and made friends in its cars, which is why it is called a \"social miracle\".\n\nSource: [Wikipedia](https://en.wikipedia.org/wiki/Capri_funicular)"
     },
     "tl3Year": {
-      "it": "Secondo dopoguerra",
-      "en": "Post-WWII era"
+      "it": "1958",
+      "en": "1958"
     },
     "tl3Title": {
       "it": "Ammodernamenti e boom turistico",
       "en": "Modernization & tourism boom"
     },
     "tl3Desc": {
-      "it": "Nel corso dei decenni l'impianto ha subito diversi interventi di rinnovamento per adeguarsi alle normative di sicurezza e all'aumento esponenziale dei passeggeri. Le vecchie carrozze in legno e ferro furono progressivamente sostituite da vetture più capienti e moderne.",
-      "en": "Over the decades, the system underwent several upgrades to meet safety standards and surging passenger demand, replacing the early wood-and-iron cars with larger, modern carriages."
+      "it": "Nel 1958 l'impianto fu ricostruito: le vecchie vetture a quattro ruote lasciarono il posto a vetture molto più grandi e fu sostituito anche il sistema di trazione, per accogliere il numero crescente di passeggeri.",
+      "en": "In 1958 the line was rebuilt: the old four-wheeled cars gave way to much larger ones and the haulage equipment was also replaced, to serve the growing number of passengers."
     },
     "tl4Year": {
-      "it": "1990 – 2018 – Oggi",
-      "en": "1990 – 2018 – Today"
+      "it": "1991 – 2018 – Oggi",
+      "en": "1991 – 2018 – Today"
     },
     "tl4Title": {
       "it": "Le grandi revisioni e le vetture rosse",
       "en": "Major overhauls & red carriages"
     },
     "tl4Desc": {
-      "it": "Dopo importanti revisioni tecniche nel 1990 e nel 2018, oggi l'impianto utilizza le iconiche vetture rosse climatizzate che trasportano centinaia di passeggeri all'ora tra gallerie, archi in pietra e terrazze affacciate sui limoneti.",
-      "en": "Following major overhauls in 1990 and 2018, the line now operates iconic air-conditioned red carriages through tunnels, stone arches, and lemon-lined terraces."
+      "it": "Nel 1991 furono sostituiti di nuovo vetture e sistema di trazione. Nel 2018, con quattro mesi di lavori, sono stati cambiati i motori e rinnovate le due vetture, con il 20% di posti in più. Oggi le vetture rosse salgono tra gallerie, archi in pietra e terrazze affacciate sui limoneti.",
+      "en": "In 1991 the cars and haulage equipment were replaced once again. In 2018, during four months of work, the motors were changed and the two cars were remodelled, adding 20% more capacity. Today the red cars climb through tunnels, stone arches and lemon-lined terraces."
     }
   },
   "Galleria foto": {
@@ -348,6 +379,19 @@ const testiSito = {
     "gal3Cap": {
       "it": "Cartolina d'epoca: la vettura esce dalla galleria",
       "en": "Vintage postcard: the car leaving the tunnel"
+    },
+    "gal1Foto": {
+      "file": "img/ingresso-funicolare.jpg",
+      "larghezza": 705,
+      "altezza": 680
+    },
+    "gal2Foto": {
+      "file": "img/vettura-rossa.jpg"
+    },
+    "gal3Foto": {
+      "file": "img/cartolina-funicolare-epoca.jpg",
+      "larghezza": 960,
+      "altezza": 598
     }
   },
   "Orari: titoli": {
@@ -363,13 +407,9 @@ const testiSito = {
       "it": "Seleziona la stagione per visualizzare le fasce indicative delle corse e le tariffe principali.",
       "en": "Select a season to view indicative operating hours and main ticket fares."
     },
-    "seasonSummer": {
-      "it": "Stagione Estiva",
-      "en": "Summer Season"
-    },
-    "seasonWinter": {
-      "it": "Stagione Invernale",
-      "en": "Winter Season"
+    "scheduleSubtitleUnica": {
+      "it": "Le fasce indicative delle corse e le tariffe principali.",
+      "en": "Indicative operating hours and main ticket fares."
     },
     "thDay": {
       "it": "Giorno / Fascia",
@@ -384,100 +424,8 @@ const testiSito = {
       "en": "Last ride"
     },
     "scheduleNote": {
-      "it": "* Le fasce orarie possono subire variazioni per manutenzione o decisioni dell'operatore locale. Dopo la chiusura serale il collegamento è garantito dal servizio bus o taxi.",
-      "en": "* Operating hours may vary due to maintenance or operator decisions. After evening closure, bus and taxi services remain available."
-    }
-  },
-  "Orari: estate": {
-    "summerTitle": {
-      "it": "Orario Estivo (Aprile – Ottobre)",
-      "en": "Summer Schedule (April – October)"
-    },
-    "summerFreq": {
-      "it": "Ogni 10-15 min",
-      "en": "Every 10-15 min"
-    },
-    "summerRiga1Giorno": {
-      "it": "Lunedì – Venerdì",
-      "en": "Monday – Friday"
-    },
-    "summerRiga1Prima": {
-      "it": "06:30",
-      "en": "06:30"
-    },
-    "summerRiga1Ultima": {
-      "it": "23:00",
-      "en": "23:00"
-    },
-    "summerRiga2Giorno": {
-      "it": "Sabato e Domenica",
-      "en": "Saturday & Sunday"
-    },
-    "summerRiga2Prima": {
-      "it": "06:30",
-      "en": "06:30"
-    },
-    "summerRiga2Ultima": {
-      "it": "23:30",
-      "en": "23:30"
-    },
-    "summerRiga3Giorno": {
-      "it": "Orario di punta",
-      "en": "Peak hours (09:30–18:30)"
-    },
-    "summerRiga3Prima": {
-      "it": "Continuo",
-      "en": "Continuous"
-    },
-    "summerRiga3Ultima": {
-      "it": "Ogni ~10 min",
-      "en": "Every ~10 min"
-    }
-  },
-  "Orari: inverno": {
-    "winterTitle": {
-      "it": "Orario Invernale (Novembre – Marzo)",
-      "en": "Winter Schedule (November – March)"
-    },
-    "winterFreq": {
-      "it": "Ogni 15 min",
-      "en": "Every 15 min"
-    },
-    "winterRiga1Giorno": {
-      "it": "Lunedì – Venerdì",
-      "en": "Monday – Friday"
-    },
-    "winterRiga1Prima": {
-      "it": "06:30",
-      "en": "06:30"
-    },
-    "winterRiga1Ultima": {
-      "it": "21:20",
-      "en": "21:20"
-    },
-    "winterRiga2Giorno": {
-      "it": "Sabato e Domenica",
-      "en": "Saturday & Sunday"
-    },
-    "winterRiga2Prima": {
-      "it": "06:30",
-      "en": "06:30"
-    },
-    "winterRiga2Ultima": {
-      "it": "21:40",
-      "en": "21:40"
-    },
-    "winterRiga3Giorno": {
-      "it": "Pausa / Manutenzione",
-      "en": "Midday / Maintenance"
-    },
-    "winterRiga3Prima": {
-      "it": "Bus sostitutivo",
-      "en": "Replacement bus"
-    },
-    "winterRiga3Ultima": {
-      "it": "Su avviso",
-      "en": "As announced"
+      "it": "* Le fasce orarie possono subire variazioni per manutenzione o decisioni dell'operatore locale. Dopo la chiusura serale il collegamento è garantito dal servizio bus della soc. ATC - Azienda trasporti campana",
+      "en": "* Operating hours may vary due to maintenance or operator decisions. After evening closure, bus from ATC society services remain available."
     }
   },
   "Prezzi": {
@@ -518,8 +466,8 @@ const testiSito = {
       "en": "On leash with muzzle / carrier"
     },
     "farePetsPrice": {
-      "it": "Tariffa ridotta*",
-      "en": "Reduced fare*"
+      "it": "2,50",
+      "en": "2,50"
     },
     "faresDisclaimer": {
       "it": "Nota: i prezzi riportati sono puramente indicativi e possono variare in base alla stagione o a delibere locali. Verifica sempre in biglietteria.",
@@ -530,7 +478,7 @@ const testiSito = {
       "en": "Port queue advisory"
     },
     "crowdText": {
-      "it": "Tra le 09:30 e le 12:30 (coincidenza arrivi aliscafi da Napoli e Sorrento) e al rientro serale (16:30 – 18:30) possono formarsi code alla biglietteria. Valuta l'acquisto anticipato o la partenza nei minuti intermedi.",
+      "it": "Tra le 09:30 e le 12:30 (coincidenza arrivi aliscafi da Napoli e Sorrento) e al rientro serale (16:30 – 18:30) possono formarsi code alla biglietteria. Valuta l'acquisto anticipato.",
       "en": "Between 09:30 and 12:30 (hydrofoil arrivals from Naples and Sorrento) and late afternoon (16:30 – 18:30), queues may form at the ticket office."
     }
   },
@@ -564,8 +512,8 @@ const testiSito = {
       "en": "Going to Anacapri"
     },
     "tip3Desc": {
-      "it": "La funicolare si ferma a Capri Centro (Piazzetta). Per raggiungere Anacapri, la Grotta Azzurra o il Monte Solaro puoi prendere il bus locale o un caratteristico taxi scoperto.",
-      "en": "The funicular stops at Capri Center (Piazzetta). To reach Anacapri, the Blue Grotto, or Mount Solaro, take a local bus or an open-top taxi."
+      "it": "La funicolare si ferma a Capri Centro (Piazzetta). Per raggiungere Anacapri, la Grotta Azzurra o il Monte Solaro puoi prendere il bus locale gestito dalla soc. ATC - Azienda trasporti campana a 50 metri dall'ingresso della funicolare.",
+      "en": "The funicular stops at Capri Center (Piazzetta). To reach Anacapri, the Blue Grotto, or Mount Solaro, take a local bus of ATC - Azienda Trasporti Campana at 50 mt. form Funicolar gate"
     }
   },
   "Domande frequenti": {
@@ -594,26 +542,43 @@ const testiSito = {
       "en": "Are pets allowed on board?"
     },
     "faq3A": {
-      "it": "Sì, gli animali domestici di piccola e media taglia sono generalmente ammessi se muniti di trasportino o di guinzaglio e museruola, con eventuale biglietto dedicato secondo le regole dell'operatore.",
-      "en": "Yes, small and medium-sized pets are generally allowed inside a carrier or on a leash with a muzzle, with a dedicated ticket according to operator rules."
+      "it": "Sì, sono ammessi solo gli animali domestici. I cani devono avere guinzaglio e museruola, pagano il biglietto secondo le tariffe vigenti e non possono salire nelle ore di forte affluenza. Chi viaggia con un animale deve adottare le precauzioni necessarie e vigilare sulla sicurezza propria e degli altri.",
+      "en": "Yes, but only domestic animals are allowed. Dogs must be on a leash and wear a muzzle, need a ticket at the current fare, and cannot board at very busy times. Anyone travelling with an animal must take the necessary precautions and look after their own safety and that of others."
     },
     "faq4Q": {
       "it": "La funicolare è accessibile con passeggini o sedie a rotelle?",
       "en": "Is the funicular accessible for strollers or wheelchairs?"
     },
     "faq4A": {
-      "it": "Entrambe le stazioni dispongono di accessi dedicati e personale di assistenza. Per passeggini o carrozzine conviene segnalarsi al personale ai varchi per salire nelle carrozze con spazio pianeggiante riservato.",
-      "en": "Both stations offer dedicated access and staff assistance. Please notify staff at the gates to board the flat-floor priority area."
+      "it": "Certamente. Entrambe le stazioni dispongono di accessi dedicati e personale di assistenza. Per passeggini o carrozzine conviene segnalarsi al personale ai varchi per salire nelle carrozze con spazio pianeggiante riservato.",
+      "en": "Sure. Both stations offer dedicated access and staff assistance. Please notify staff at the gates to board the flat-floor priority area."
     },
     "faq5Q": {
-      "it": "Cosa succede in caso di maltempo o chiusura serale?",
+      "it": "Cosa succede durante la chiusura serale?",
       "en": "What happens in bad weather or after closing time?"
     },
     "faq5A": {
-      "it": "In caso di sospensione per manutenzione, maltempo eccezionale o oltre l'orario di chiusura serale, sono attivi i collegamenti sostitutivi con i bus pubblici locali e il servizio taxi tra Marina Grande e Capri Centro.",
-      "en": "In case of maintenance, severe weather, or after evening closure, replacement local buses and taxis connect Marina Grande with Capri Center."
+      "it": "Oltre l'orario di chiusura serale, sono attivi i collegamenti sostitutivi con i bus pubblici locali della soc. ATC Azienda trasporti campana.",
+      "en": "After evening closure, replacement local buses of ATC society"
+    },
+    "faqNuovo1Q": {
+      "it": "Quale è il comportamento da tenere in funicolare?",
+      "en": "How should passengers behave on the funicular?"
+    },
+    "faqNuovo1A": {
+      "it": "Dal Regolamento di esercizio, Rev. 11/2019 (Decreto del Ministero delle Infrastrutture e dei Trasporti 11 maggio 2017 e succ. mod. ed integr.)\n\nSi elencano le principali disposizioni per i viaggiatori:\n\na) I viaggiatori devono munirsi del prescritto titolo di viaggio prima di servirsi dell'impianto. Il biglietto deve essere esibito al personale a richiesta. Nel prezzo del biglietto è compreso il diritto al trasporto di un piccolo bagaglio purché non ecceda il peso di Kg. 10 e le dimensioni di cm. 25x30x50 (art. 12 legge Regionale n° 9 del 26/01/87). Se eccede il peso o le dimensioni predette, dovrà essere pagato il biglietto in base alle tariffe vigenti. È consentito il trasporto di altro tipo di bagaglio o attrezzatura sportiva, secondo modalità stabilite nel presente regolamento, in modo che ciò non costituisca intralcio e pericolo per i viaggiatori.\n• Il viaggiatore che fosse trovato sprovvisto di biglietto è tenuto a pagare la sanzione amministrativa prevista dalla Legge Regionale n° 13 del 13/08/1998 (e succ. mod. ed integr.).\n• L'importo del biglietto delle persone non ammesse a viaggiare verrà rimborsato.\n• I bambini possono viaggiare solo se accompagnati.\n• I bambini di altezza inferiore ad un metro viaggiano gratuitamente.\n• È consentito ai viaggiatori di portare un bagaglio a mano.\n\nb) È vietato viaggiare a torso nudo o in costume da bagno.\n\nc) I cani (al seguito del proprietario) ammessi a viaggiare devono essere muniti di guinzaglio e di museruola e pagheranno il biglietto secondo le tariffe vigenti. Essi non saranno ammessi a viaggiare nelle ore di forte affluenza di pubblico (art. 16 DPR 753/80).\n\nd) Nelle vetture è proibito fumare, sputare, cantare, suonare, gridare, fare questua ed in generale fare cose che possano arrecare molestia agli altri viaggiatori (artt. 28-29-30 DPR 753/80).\n\ne) È vietato gettare materiali o rifiuti fuori dai finestrini, sporgersi dagli stessi, appoggiarsi alle porte scorrevoli, poggiare i piedi sui sedili, danneggiare o imbrattare in qualsiasi modo le vetture o le pareti delle stazioni e delle sale di aspetto (art. 27 DPR 753/80).\n\nf) È vietato l'uso delle maniglie di arresto e dei dispositivi di emergenza installati negli scompartimenti delle vetture se non nel caso di reale ed effettivo pericolo: i trasgressori saranno denunciati all'Autorità Giudiziaria (art. 26 DPR 753/80).\n\ng) I viaggiatori portanti armi da fuoco, all'ingresso della stazione, dovranno far constatare che le armi sono scariche; non ottemperando a queste disposizioni, sarà loro vietato l'accesso alle vetture e non avranno diritto al rimborso del biglietto eventualmente già acquistato. Gli agenti delle Forze dell'ordine non sono tenuti alla osservanza di questa disposizione.\n\nh) I viaggiatori, a salvaguardia della propria incolumità, dovranno conformarsi alle avvertenze ed inviti del personale per quanto concerne l'ordine, la regolarità e la sicurezza dell'esercizio (art. 17 DPR n° 753 dell'11/07/80).\n\ni) I viaggiatori risponderanno della rottura di vetri o di altri danni da essi causati alle vetture, manufatti ecc.; dovranno prontamente versare il relativo risarcimento al personale di servizio, nella misura che sarà da questi indicata, salvo ai viaggiatori stessi il diritto di avanzare reclamo alla Direzione di Esercizio (art. 29 DPR n° 753 dell'11/07/80).\n\nj) In assenza del veicolo in stazione, non è consentita ai viaggiatori l'attesa sulle scale (prescrizione di servizio MCTC-USTIF di Napoli del 30.04.1999).\n\nk) L'ordine di precedenza per la salita è dato esclusivamente dall'ordine di presentazione alla partenza salvo che per il personale di servizio, gli incaricati della sorveglianza e soccorso e per gli speciali casi approvati dall'Autorità di sorveglianza.\n\nl) I viaggiatori sono tenuti a rispettare le istruzioni indicate dagli appositi cartelli monitori affissi sia nelle stazioni che in linea. Devono altresì rispettare le norme emanate dalle Autorità di sorveglianza ed osservare tutte le altre particolari disposizioni che, al fine di evitare incidenti, vengono impartite dal personale dell'impianto.\n\nm) È vietata la salita alle persone in evidente stato di alterazione delle condizioni psichiche ovvero quelle portanti oggetti che impediscono un'agevole salita sui veicoli, nonché quelle che per il loro stato o il loro comportamento possano pregiudicare la sicurezza propria e degli altri viaggiatori, disturbare i viaggiatori e turbare l'ordine pubblico.",
+      "en": "From the Operating Regulations, Rev. 11/2019 (Decree of the Ministry of Infrastructure and Transport of 11 May 2017, as amended). This is a courtesy translation: the Italian text prevails.\n\nThe main rules for passengers are listed below:\n\na) Passengers must obtain the required ticket before using the funicular. The ticket must be shown to staff on request. The ticket price includes the right to carry one small piece of luggage, provided it does not exceed 10 kg in weight and 25x30x50 cm in size (art. 12, Regional Law no. 9 of 26/01/87). If it exceeds this weight or size, a ticket must be paid for it at the current fares. Other types of luggage or sports equipment may be carried, as set out in these regulations, provided they do not obstruct or endanger passengers.\n• Passengers found without a ticket must pay the administrative penalty set by Regional Law no. 13 of 13/08/1998 (as amended).\n• The ticket price will be refunded to persons who are not allowed to travel.\n• Children may travel only if accompanied.\n• Children under one metre in height travel free of charge.\n• Passengers may carry one piece of hand luggage.\n\nb) Travelling bare-chested or in swimwear is forbidden.\n\nc) Dogs (accompanying their owner) allowed to travel must be on a leash and wear a muzzle, and must have a ticket at the current fares. They are not allowed to travel at very busy times (art. 16, Presidential Decree 753/80).\n\nd) In the cars it is forbidden to smoke, spit, sing, play music, shout, beg and, in general, do anything that may disturb other passengers (arts. 28-29-30, Presidential Decree 753/80).\n\ne) It is forbidden to throw objects or litter out of the windows, lean out of them, lean against the sliding doors, put your feet on the seats, or damage or soil in any way the cars or the walls of the stations and waiting rooms (art. 27, Presidential Decree 753/80).\n\nf) It is forbidden to use the stop handles and emergency devices installed in the car compartments except in case of real and actual danger: offenders will be reported to the judicial authorities (art. 26, Presidential Decree 753/80).\n\ng) Passengers carrying firearms must show, at the station entrance, that the weapons are unloaded; if they fail to comply, they will be refused access to the cars and will not be entitled to a refund of any ticket already purchased. Law enforcement officers are not required to comply with this rule.\n\nh) For their own safety, passengers must follow the warnings and requests of staff concerning order, regularity and safety of operation (art. 17, Presidential Decree no. 753 of 11/07/80).\n\ni) Passengers are liable for broken windows or other damage they cause to the cars, structures, etc.; they must promptly pay the relevant compensation to the staff on duty, in the amount indicated by them, without prejudice to the passengers' right to lodge a complaint with the Operations Management (art. 29, Presidential Decree no. 753 of 11/07/80).\n\nj) When there is no car in the station, passengers are not allowed to wait on the stairs (service requirement of MCTC-USTIF, Naples, of 30.04.1999).\n\nk) Boarding priority is determined solely by order of arrival at the departure point, except for service staff, persons in charge of surveillance and rescue, and special cases approved by the supervisory authority.\n\nl) Passengers must follow the instructions on the notices displayed in the stations and along the line. They must also comply with the rules issued by the supervisory authorities and with any other specific instructions given by the funicular staff to prevent accidents.\n\nm) Boarding is forbidden to persons in an evident state of mental alteration, to those carrying objects that prevent easy boarding, and to those whose condition or behaviour may endanger their own safety or that of other passengers, disturb passengers or disrupt public order."
+    },
+    "faqNuovo2Q": {
+      "it": "Cosa è possibile portare in funicolare",
+      "en": "What you can bring on the funicular"
+    },
+    "faqNuovo2A": {
+      "it": "Il trasporto di cose può essere consentito se lo spazio lo permette e se la sicurezza delle persone e dell'impianto\nnon è compromessa in ragione della stabilità, del peso, dell'ingombro (in generale è da considerarsi ingombrante\no non trasportabile un oggetto che abbia un peso eccessivo oppure una forma che condizioni il corretto accesso\nPagina 16 di 19\nal veicolo da parte dei viaggiatori, o che possa far variare i franchi imposti dalla sagoma limite in linea ed in\nstazione, o che impedisca l'uso corretto delle protezioni per i viaggiatori) e della pericolosità (ad esempio pericolo\ndi esplosione, incendio, tossicità).\nSpecifiche informazioni sono esposte al pubblico.",
+      "en": "The transport of items may be permitted, provided that space allows and that the safety of passengers and the transport system is not compromised—whether in terms of stability, weight, or bulk (in general, an object is considered bulky or unsuitable for transport if it is excessively heavy, has a shape that hinders proper passenger access to the vehicle, risks encroaching upon the clearance limits along the line or in stations, or interferes with the proper use of passenger safety features) or in terms of potential hazards (such as the risk of explosion, fire, or toxicity).\nSpecific information is made available to the public."
     }
   },
+  "Argomenti nuovi": {},
   "Fondo pagina": {
     "footerTagline": {
       "it": "Collegamento rapido Marina Grande ↔ Piazza Umberto I (Piazzetta), Isola di Capri.",
@@ -633,7 +598,7 @@ const testiSito = {
     },
     "footerPhone": {
       "it": "+39 081 837 0419 - orario d'ufficio",
-      "en": "+39 081 081 837 0419 - work time"
+      "en": "+39 081 837 0419 - work time"
     },
     "footerEmail": {
       "it": "info@esempio-funicolarecapri.it",
@@ -643,9 +608,583 @@ const testiSito = {
       "it": "primo prototipo",
       "en": "first prototype"
     },
-    "footerCopyright": {
-      "it": "© 2026 Funicolare di Capri",
-      "en": "© 2026 Funicolare di Capri"
+    "cookieTitle": {
+      "it": "Cookie e privacy",
+      "en": "Cookies and privacy"
+    },
+    "cookieText": {
+      "it": "Questo sito non salva cookie propri: né tecnici, né statistici, né pubblicitari. Per questo non compare nessun banner di consenso.\n\nPer mostrare le pagine il browser si collega però a servizi esterni, che ricevono l'indirizzo IP di chi visita: GitHub Pages (ospita il sito), Google Fonts (caratteri), Tailwind CSS (grafica) e YouTube (anteprime dei video nelle pagine Foto ed Editoriale). Nella pagina Foto un video di YouTube si carica solo quando lo avvii: da quel momento YouTube può usare i propri cookie e mostrare pubblicità. Gli altri video di YouTube e gli articoli dei giornali si aprono sui rispettivi siti, che hanno le proprie regole sui cookie.\n\nSe in futuro verranno usati cookie tecnici, cioè quelli necessari al funzionamento del sito, saranno elencati qui.",
+      "en": "This site does not store any cookies of its own: no technical, statistical or advertising cookies. That is why there is no consent banner.\n\nTo display the pages, however, your browser connects to external services, which receive your IP address: GitHub Pages (hosting), Google Fonts (typefaces), Tailwind CSS (styling) and YouTube (video previews on the Photos and Stories pages). On the Photos page a YouTube video loads only when you start it: from then on YouTube may use its own cookies and show adverts. Other YouTube videos and press articles open on their own sites, which have their own cookie policies.\n\nIf technical cookies, meaning those needed for the site to work, are used in the future, they will be listed here."
+    },
+    "footerAutore": {
+      "it": "© 2026 D.F. Projects. Articoli, video e immagini di terzi appartengono ai rispettivi proprietari.",
+      "en": "© 2026 D.F. Projects. Third-party articles, videos and images belong to their respective owners."
     }
+  },
+  "Pagina foto": {
+    "paginaFotoTorna": {
+      "it": "← Torna al sito",
+      "en": "← Back to the site"
+    },
+    "paginaFotoTitle": {
+      "it": "Le foto della funicolare",
+      "en": "Photos of the funicular"
+    },
+    "paginaFotoText": {
+      "it": "Capri e la sua funicolare, ieri e oggi. Clicca su una foto per ingrandirla.",
+      "en": "Capri and its funicular, past and present. Click a photo to enlarge it."
+    },
+    "scattoNuovo1Foto": {
+      "file": "img/ingresso-funicolare.jpg",
+      "larghezza": 705,
+      "altezza": 680
+    },
+    "scattoNuovo1Title": {
+      "it": "L'ingresso a Marina Grande",
+      "en": "The entrance at Marina Grande"
+    },
+    "scattoNuovo1Desc": {
+      "it": "L'arco bianco con la scritta FUNICOLARE, accanto al Bar Aprea: da qui si sale in Piazzetta.",
+      "en": "The white arch marked FUNICOLARE, next to Bar Aprea: the ride up to the Piazzetta starts here."
+    },
+    "scattoNuovo2Foto": {
+      "file": "img/cartolina-funicolare-epoca.jpg",
+      "larghezza": 960,
+      "altezza": 598
+    },
+    "scattoNuovo2Title": {
+      "it": "Cartolina d'epoca",
+      "en": "Vintage postcard"
+    },
+    "scattoNuovo2Desc": {
+      "it": "La vettura esce dalla galleria, mentre alcune persone la guardano dalla terrazza sopra l'arco.",
+      "en": "The car leaves the tunnel while people watch from the terrace above the arch."
+    },
+    "scattoNuovo3Foto": {
+      "file": "img/ingresso-arco-tornelli.jpg",
+      "larghezza": 600,
+      "altezza": 953
+    },
+    "scattoNuovo3Title": {
+      "it": "Sotto l'arco, i tornelli",
+      "en": "The turnstiles under the arch"
+    },
+    "scattoNuovo3Desc": {
+      "it": "Superato l'arco di Marina Grande si trovano i tornelli per salire a bordo.",
+      "en": "Just past the Marina Grande arch are the turnstiles leading to the cars."
+    },
+    "scattoNuovo4Foto": {
+      "file": "img/piazzetta-stilizzata.jpg",
+      "larghezza": 1872,
+      "altezza": 1264
+    },
+    "scattoNuovo4Title": {
+      "it": "La Piazzetta disegnata",
+      "en": "The Piazzetta, illustrated"
+    },
+    "scattoNuovo4Desc": {
+      "it": "Il campanile con l'orologio e, sotto la tenda verde, l'ingresso della stazione superiore.",
+      "en": "The clock tower and, under the green awning, the entrance to the upper station."
+    },
+    "scattoNuovo5Foto": {
+      "file": "img/marina-grande-stilizzata.jpg",
+      "larghezza": 1901,
+      "altezza": 839
+    },
+    "scattoNuovo5Title": {
+      "it": "Marina Grande disegnata",
+      "en": "Marina Grande, illustrated"
+    },
+    "scattoNuovo5Desc": {
+      "it": "Il percorso a piedi dal molo alla biglietteria e poi all'arco della funicolare.",
+      "en": "The walk from the pier to the ticket office and on to the funicular arch."
+    }
+  },
+  "Pagina foto: video": {
+    "videoTitle": {
+      "it": "I video della funicolare",
+      "en": "Videos of the funicular"
+    },
+    "videoNuovo1Title": {
+      "it": "La salita in funicolare",
+      "en": "The ride up on the funicular"
+    },
+    "videoNuovo1Desc": {
+      "it": "Da Marina Grande alla Piazzetta, visto dalla vettura.",
+      "en": "From Marina Grande to the Piazzetta, seen from the car."
+    },
+    "videoNuovo1Link": {
+      "link": "video/salita.mp4"
+    },
+    "videoNuovo1Foto": {
+      "file": "img/salita-copertina.jpg",
+      "larghezza": 960,
+      "altezza": 540
+    },
+    "videoNuovo2Title": {
+      "it": "Totally Spies! L'isola dei gladiatori",
+      "en": "Totally Spies! L'isola dei gladiatori (in Italian)"
+    },
+    "videoNuovo2Desc": {
+      "it": "",
+      "en": ""
+    },
+    "videoNuovo2Link": {
+      "link": "https://youtu.be/gEeMQPwRycY?si=kE2izwP_PZbrF2aF&t=1598"
+    },
+    "videoNuovo2Foto": {
+      "file": ""
+    }
+  },
+  "Pagina editoriale": {
+    "editorialeTitle": {
+      "it": "Editoriale",
+      "en": "Stories"
+    },
+    "editorialeText": {
+      "it": "Articoli, notizie dai giornali, video e foto sulla funicolare e sull'isola.",
+      "en": "Articles, press coverage, videos and photos about the funicular and the island."
+    },
+    "pezzoNuovo1Foto": {
+      "file": "img/cartolina-funicolare-epoca.jpg",
+      "larghezza": 960,
+      "altezza": 598
+    },
+    "pezzoNuovo1Title": {
+      "it": "Quattro minuti tra mare e limoni",
+      "en": "Four minutes between sea and lemon groves"
+    },
+    "pezzoNuovo1Fonte": {
+      "it": "Redazione",
+      "en": "Editorial team"
+    },
+    "pezzoNuovo1Data": {
+      "it": "25 dicembre 2026",
+      "en": "25 December 2026"
+    },
+    "pezzoNuovo1Desc": {
+      "it": "Un viaggio breve, che molti ricordano più a lungo della traversata.",
+      "en": "A short ride that many remember longer than the ferry crossing."
+    },
+    "pezzoNuovo1Text": {
+      "it": "Si scende dal traghetto con la valigia in mano e lo sguardo già in alto, verso il paese. L'arco bianco con la scritta FUNICOLARE è lì, a pochi passi dal porto.\n\nLa vettura parte piano. Prima un tratto diritto, poi la galleria, dove si incrocia l'altra vettura che scende. Quando torna la luce compaiono i limoneti e, dietro, il Golfo di Napoli.\n\nQuattro minuti dopo le porte si aprono accanto alla Piazzetta. Prima di infilarsi tra i tavolini conviene fermarsi un momento sulla terrazza panoramica: da lì si vede tutta la strada fatta.\n\nPer organizzare la salita guarda [orari e tariffe](#orari-tariffe).",
+      "en": "You step off the ferry, suitcase in hand, already looking up towards the town. The white arch marked FUNICOLARE is right there, a few steps from the port.\n\nThe car sets off gently. First a straight stretch, then the tunnel, where you pass the other car on its way down. When daylight returns, the lemon groves appear, with the Bay of Naples behind them.\n\nFour minutes later the doors open next to the Piazzetta. Before heading for the café tables, stop for a moment on the panoramic terrace: from there you can see the whole way you have come.\n\nTo plan your ride, see [times and fares](#orari-tariffe)."
+    },
+    "pezzoNuovo1Link": {
+      "link": ""
+    },
+    "pezzoNuovo2Foto": {
+      "file": ""
+    },
+    "pezzoNuovo2Title": {
+      "it": "Funicolare di Capri: la storia del miracolo sociale",
+      "en": "Funicolare di Capri: la storia del miracolo sociale"
+    },
+    "pezzoNuovo2Fonte": {
+      "it": "Isola di Capri Portal",
+      "en": "Isola di Capri Portal"
+    },
+    "pezzoNuovo2Data": {
+      "it": "5 aprile 2021",
+      "en": "5 April 2021"
+    },
+    "pezzoNuovo2Desc": {
+      "it": "Come nacque l'impianto e che cosa cambiò per gli abitanti dell'isola.",
+      "en": "How the line came about and what it changed for the islanders. In Italian."
+    },
+    "pezzoNuovo2Text": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo2Link": {
+      "link": "https://isoladicapriportal.com/la-funicolare-la-storia-del-miracolo-sociale/"
+    },
+    "pezzoNuovo3Foto": {
+      "file": ""
+    },
+    "pezzoNuovo3Title": {
+      "it": "La discesa dalla Piazzetta a Marina Grande",
+      "en": "The ride down from the Piazzetta to Marina Grande"
+    },
+    "pezzoNuovo3Fonte": {
+      "it": "Tripilare",
+      "en": "Tripilare"
+    },
+    "pezzoNuovo3Data": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo3Desc": {
+      "it": "Il percorso visto dalla vettura, dal centro al porto.",
+      "en": "The route seen from the car, from the town to the port."
+    },
+    "pezzoNuovo3Text": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo3Link": {
+      "link": "https://www.youtube.com/watch?v=UHoNDUh2v54"
+    },
+    "pezzoNuovo4Foto": {
+      "file": ""
+    },
+    "pezzoNuovo4Title": {
+      "it": "Capri, riapre la funicolare: ultimati i lavori di restyling",
+      "en": "Capri, riapre la funicolare: ultimati i lavori di restyling"
+    },
+    "pezzoNuovo4Fonte": {
+      "it": "Scisciano Notizie",
+      "en": "Scisciano Notizie"
+    },
+    "pezzoNuovo4Data": {
+      "it": "20 marzo 2025",
+      "en": "20 March 2025"
+    },
+    "pezzoNuovo4Desc": {
+      "it": "Dopo la chiusura invernale per manutenzione tornano le corse tra porto e Piazzetta.",
+      "en": "Rides between the port and the Piazzetta resume after winter maintenance. In Italian."
+    },
+    "pezzoNuovo4Text": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo4Link": {
+      "link": "https://www.sciscianonotizie.it/capri-riapre-la-funicolare-ultimati-i-lavori-di-restyling/"
+    },
+    "pezzoNuovo5Foto": {
+      "file": ""
+    },
+    "pezzoNuovo5Title": {
+      "it": "Le strade di Capri, verso Marina Grande con la funicolare",
+      "en": "The streets of Capri, down to Marina Grande by funicular"
+    },
+    "pezzoNuovo5Fonte": {
+      "it": "losoneseiremember",
+      "en": "losoneseiremember"
+    },
+    "pezzoNuovo5Data": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo5Desc": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo5Text": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo5Link": {
+      "link": "https://www.youtube.com/watch?v=ToOihuEL4dE"
+    },
+    "pezzoNuovo6Foto": {
+      "file": "img/ingresso-arco-tornelli.jpg",
+      "larghezza": 600,
+      "altezza": 953
+    },
+    "pezzoNuovo6Title": {
+      "it": "Sotto l'arco di Marina Grande",
+      "en": "Under the Marina Grande arch"
+    },
+    "pezzoNuovo6Fonte": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo6Data": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo6Desc": {
+      "it": "I tornelli da cui comincia la salita.",
+      "en": "The turnstiles where the ride begins."
+    },
+    "pezzoNuovo6Text": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo6Link": {
+      "link": ""
+    },
+    "pezzoNuovo7Foto": {
+      "file": ""
+    },
+    "pezzoNuovo7Title": {
+      "it": "Capri, riparte la funicolare dopo due mesi di stop",
+      "en": "Capri, riparte la funicolare dopo due mesi di stop"
+    },
+    "pezzoNuovo7Fonte": {
+      "it": "Quotidiano Nazionale",
+      "en": "Quotidiano Nazionale"
+    },
+    "pezzoNuovo7Data": {
+      "it": "31 marzo 2023",
+      "en": "31 March 2023"
+    },
+    "pezzoNuovo7Desc": {
+      "it": "La ripresa del servizio mentre l'isola si prepara alla stagione estiva.",
+      "en": "Service resumes as the island gets ready for the summer season. In Italian."
+    },
+    "pezzoNuovo7Text": {
+      "it": "",
+      "en": ""
+    },
+    "pezzoNuovo7Link": {
+      "link": "https://www.quotidiano.net/napoli/capri-riparte-funicolare-nlzxjnc7"
+    }
+  },
+  "Orari: tabelle": {
+    "summerTab": {
+      "it": "Stagione Estiva",
+      "en": "Summer Season"
+    },
+    "winterTab": {
+      "it": "Stagione Invernale - servizio sosittutivo con BUS ATC",
+      "en": "Winter Season - replacement bus service ATC"
+    },
+    "summerTitle": {
+      "it": "Orario Estivo (Aprile – Ottobre)",
+      "en": "Summer Schedule (April – October)"
+    },
+    "summerFreq": {
+      "it": "Ogni 8-15 min",
+      "en": "Every 8-15 min"
+    },
+    "winterTitle": {
+      "it": "Orario Invernale (Gennaio– Marzo)",
+      "en": "Winter Schedule (January– March)"
+    },
+    "winterFreq": {
+      "it": "Ogni 15 min",
+      "en": "Every 15 min"
+    }
+  },
+  "Orari: righe": {
+    "summerRiga1Giorno": {
+      "it": "Tutti i giorni",
+      "en": "Every day"
+    },
+    "summerRiga1Prima": {
+      "it": "06:30",
+      "en": "06:30"
+    },
+    "summerRiga1Ultima": {
+      "it": "23:00",
+      "en": "23:00"
+    },
+    "summerRiga2Giorno": {
+      "it": "Sabato e Domenica",
+      "en": "Saturday & Sunday"
+    },
+    "summerRiga2Prima": {
+      "it": "06:30",
+      "en": "06:30"
+    },
+    "summerRiga2Ultima": {
+      "it": "23:30",
+      "en": "23:30"
+    },
+    "summerRiga3Giorno": {
+      "it": "Con forte affluenza viaggiatori",
+      "en": "With a large influx of travellers"
+    },
+    "summerRiga3Prima": {
+      "it": "Continuo",
+      "en": "Continuous"
+    },
+    "summerRiga3Ultima": {
+      "it": "Ogni ~6 min",
+      "en": "Every ~6 min"
+    },
+    "winterRiga1Giorno": {
+      "it": "Tutti i giorni",
+      "en": "Every day"
+    },
+    "winterRiga1Prima": {
+      "it": "06:25",
+      "en": "06:25"
+    },
+    "winterRiga1Ultima": {
+      "it": "21:20",
+      "en": "21:20"
+    },
+    "winterRiga2Giorno": {
+      "it": "Sabato e Domenica",
+      "en": "Saturday & Sunday"
+    },
+    "winterRiga2Prima": {
+      "it": "06:30",
+      "en": "06:30"
+    },
+    "winterRiga2Ultima": {
+      "it": "21:40",
+      "en": "21:40"
+    },
+    "winterRiga3Giorno": {
+      "it": "Pausa / Manutenzione",
+      "en": "Midday / Maintenance"
+    },
+    "winterRiga3Prima": {
+      "it": "Bus sostitutivo ATC",
+      "en": "Replacement bus ATC"
+    },
+    "winterRiga3Ultima": {
+      "it": "Su avviso",
+      "en": "As announced"
+    }
+  }
+};
+
+// ORDINE DEGLI ARGOMENTI E DELLE VOCI. "ordine" = dall'alto in basso; "nascosti" = voci da non mostrare.
+// "testiNascosti" = singoli testi, foto o link da non mostrare. Esempio: ["heroSubtitle", "footerPhone"]
+// Esempio: per avere le domande prima della storia, in "pagina" sposta "faq" sopra "storia".
+const strutturaSito = {
+  "pagina": {
+    "ordine": [
+      "percorso",
+      "orari",
+      "storia",
+      "faq",
+      "consigli"
+    ],
+    "nascosti": []
+  },
+  "percorso": {
+    "ordine": [
+      "marina",
+      "piazzetta",
+      "stazioni",
+      "dati"
+    ],
+    "nascosti": []
+  },
+  "dati": {
+    "ordine": [
+      "statLength",
+      "statElevation",
+      "statTime",
+      "statSlope",
+      "statYear"
+    ],
+    "nascosti": []
+  },
+  "storia": {
+    "ordine": [
+      "contesto",
+      "tappe",
+      "galleria"
+    ],
+    "nascosti": []
+  },
+  "epoche": {
+    "ordine": [
+      "era1",
+      "era2",
+      "era3"
+    ],
+    "nascosti": []
+  },
+  "tappe": {
+    "ordine": [
+      "tl1",
+      "tl2",
+      "tl3",
+      "tl4"
+    ],
+    "nascosti": [
+      "tl1"
+    ]
+  },
+  "galleria": {
+    "ordine": [
+      "gal1",
+      "gal2",
+      "gal3"
+    ],
+    "nascosti": []
+  },
+  "righeEstate": {
+    "ordine": [
+      "summerRiga1",
+      "summerRiga2",
+      "summerRiga3"
+    ],
+    "nascosti": [
+      "summerRiga2"
+    ]
+  },
+  "righeInverno": {
+    "ordine": [
+      "winterRiga1",
+      "winterRiga2",
+      "winterRiga3"
+    ],
+    "nascosti": [
+      "winterRiga2"
+    ]
+  },
+  "tariffe": {
+    "ordine": [
+      "fareSingle",
+      "fareLuggage",
+      "farePets"
+    ],
+    "nascosti": []
+  },
+  "consigli": {
+    "ordine": [
+      "tip1",
+      "tip2",
+      "tip3"
+    ],
+    "nascosti": []
+  },
+  "faq": {
+    "ordine": [
+      "faq1",
+      "faq2",
+      "faq3",
+      "faq4",
+      "faq5",
+      "faqNuovo1",
+      "faqNuovo2"
+    ],
+    "nascosti": []
+  },
+  "fotografie": {
+    "ordine": [
+      "scattoNuovo1",
+      "scattoNuovo2",
+      "scattoNuovo3",
+      "scattoNuovo4",
+      "scattoNuovo5"
+    ],
+    "nascosti": []
+  },
+  "video": {
+    "ordine": [
+      "videoNuovo1",
+      "videoNuovo2"
+    ],
+    "nascosti": []
+  },
+  "editoriale": {
+    "ordine": [
+      "pezzoNuovo1",
+      "pezzoNuovo2",
+      "pezzoNuovo3",
+      "pezzoNuovo4",
+      "pezzoNuovo5",
+      "pezzoNuovo6",
+      "pezzoNuovo7"
+    ],
+    "nascosti": []
+  },
+  "testiNascosti": [],
+  "tabelleOrari": {
+    "ordine": [
+      "summer",
+      "winter"
+    ],
+    "nascosti": []
   }
 };

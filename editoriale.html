@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editoriale | Funicolare di Capri</title>
+<!--
+  PAGINA EDITORIALE: articoli propri, link a giornali, video di YouTube e foto, in stile rivista.
+  I contenuti NON si scrivono qui: stanno in testi.js e si cambiano con modifica-testi.html
+  (blocco "Pagina editoriale"). Il primo dell'elenco e' quello grande, in apertura.
+
+  Il tipo di ogni contenuto si capisce da solo, da cio' che si compila:
+    c'e' il testo dell'articolo                -> ARTICOLO  si legge qui, in un foglio che si apre
+    solo un link di YouTube                    -> VIDEO     si apre su YouTube, l'anteprima arriva da sola
+    solo un altro link                         -> GIORNALE  si apre il sito del giornale
+    niente testo e niente link                 -> FOTO      si apre ingrandita
+  Esempio: pezzoNuovo2Link = { link: "https://youtu.be/UHoNDUh2v54" } diventa un video.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Stessi colori e caratteri di index.html e galleria.html */
+  * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }
+  body { margin: 0; font: 16px/1.6 Inter, system-ui, sans-serif; color: #1E293B; background: #FAFBFC; }
+  h1, h2, .marchio strong, .riquadro span { font-family: 'Playfair Display', Georgia, serif; line-height: 1.2; color: #072638; }
+  h1, h2 { text-wrap: balance; }
+  button { font: inherit; cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #EAB308; outline-offset: 3px; }
+  :is(h1, h2, p, strong, small, a):empty { display: none; }   /* un testo lasciato vuoto non occupa spazio */
+  #cookie:has(> :empty) { display: none; }   /* titolo o testo nascosto: sparisce tutta l'informativa */
+
+  /* Barra in alto */
+  header { position: sticky; top: 0; z-index: 2; background: rgba(255, 255, 255, .95); border-bottom: 1px solid #E2E8F0; }
+  .barra { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .marchio { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .marchio img { height: 64px; width: auto; }
+  @media (max-width: 639px) { .marchio img { height: 48px; } .marchio span { display: none; } }   /* sul telefono basta il logo, che contiene il nome */
+  .marchio strong { display: block; font-size: 20px; }
+  .marchio small { display: block; font-size: 12px; color: #01579B; }
+  .gruppo { display: flex; flex-wrap: wrap; width: fit-content; padding: 4px; border: 1px solid #E1EFF8; border-radius: 24px; background: #F0F7FC; }
+  .gruppo button { padding: 6px 14px; border: 0; border-radius: 99px; background: none; font-size: 14px; font-weight: 600; color: #0B3954; }
+  .gruppo [aria-pressed=true] { background: #01579B; color: #fff; }
+
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; }
+  .torna { color: #01579B; font-weight: 600; text-decoration: none; }
+  .torna:hover { text-decoration: underline; }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 12px 0 8px; }
+  .introduzione { max-width: 65ch; margin: 0 0 24px; color: #475569; }
+
+  /* SCHEDE: la prima e' larga quanto la pagina, le altre stanno su tre colonne */
+  #schede { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 28px; margin-top: 32px; }
+  .scheda { display: flex; flex-direction: column; gap: 14px; color: inherit; text-decoration: none; }
+  .scheda h2 { margin: 0; font-size: 22px; }
+  .scheda:hover h2 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .scheda p { margin: 6px 0 0; color: #475569; }
+  .firma { font-size: 14px; color: #475569; }
+  .firma b { color: #C2552E; }
+  .azione { display: block; margin-top: 8px; font-weight: 600; color: #01579B; }
+  .scheda:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 3fr 2fr; gap: 36px; align-items: center; padding-bottom: 40px; border-bottom: 1px solid #CBD5E1; }
+  .scheda:first-child h2 { font-size: clamp(28px, 4vw, 42px); margin: 8px 0; }
+  .scheda:first-child p { font-size: 18px; }
+
+  /* Riquadro dell'immagine: senza foto resta il nome del giornale su fondo blu */
+  .riquadro { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; padding: 20px; overflow: hidden; border-radius: 14px; background: #0B3954; text-align: center; }
+  .riquadro span { font-size: 28px; color: #fff; }
+  .riquadro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .scheda:hover .riquadro img { transform: scale(1.04); }
+  .video .riquadro::after { content: '▶'; position: absolute; width: 64px; height: 64px; padding-left: 5px; border-radius: 50%; background: #FACC15; color: #072638; font-size: 26px; line-height: 64px; }
+
+  /* FOGLIO in cui si leggono gli articoli e si vedono le foto */
+  dialog { width: min(820px, 100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 16px; background: #fff; color: #1E293B; overflow: auto; }
+  dialog::backdrop { background: rgba(7, 38, 56, .8); }
+  #fotoFoglio { display: block; width: 100%; max-height: 65dvh; object-fit: contain; background: #0B3954; }
+  .contenuto { padding: 28px clamp(20px, 6vw, 64px) 40px; }
+  .contenuto h2 { margin: 6px 0 12px; font-size: clamp(26px, 4vw, 38px); }
+  #sommario { margin: 0 0 20px; font-size: 19px; color: #475569; }
+  #articolo { margin: 0; font-size: 18px; line-height: 1.75; white-space: pre-line; }
+  .contenuto a { color: #01579B; }
+  #fonte { display: inline-block; margin-top: 24px; font-weight: 600; }
+  #chiudi { position: sticky; float: right; top: 12px; z-index: 1; width: 44px; height: 44px; margin: 12px 12px -56px 0; padding: 0; border: 0; border-radius: 50%; background: #FACC15; color: #072638; font-size: 20px; }
+
+  /* Informativa cookie in fondo alla pagina */
+  footer { padding: 24px 20px; background: #072638; color: #E1EFF8; font-size: 14px; }
+  footer details { max-width: 1160px; margin: 0 auto; }
+  footer summary { width: fit-content; cursor: pointer; }
+  footer p { max-width: 75ch; white-space: pre-line; }
+  footer .autore { max-width: 1160px; margin: 12px auto 0; }
+
+  @media (max-width: 900px) { #schede { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) {
+    #schede { grid-template-columns: 1fr; }
+    .scheda:first-child { grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open] { animation: sali .35s ease-out; }
+    @keyframes sali { from { opacity: 0; transform: translateY(40px); } }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="marchio" data-pagina="index.html" href="index.html"><img src="img/logo-funicolare.png" width="480" height="287" alt="Funicolare di Capri"><span><strong data-testo="brandName"></strong><small data-testo="brandSub"></small></span></a>
+    <div class="gruppo" role="group" aria-label="Lingua / Language">
+      <button data-lingua="it">IT</button><button data-lingua="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <a class="torna" data-pagina="index.html" href="index.html" data-testo="paginaFotoTorna"></a>
+  <h1 data-testo="editorialeTitle"></h1>
+  <p class="introduzione" data-testo="editorialeText"></p>
+  <div class="gruppo" id="filtri" role="group" aria-label="Filtro / Filter"></div>
+  <div id="schede"></div>
+</main>
+
+<dialog id="foglio" aria-labelledby="titoloFoglio">
+  <button id="chiudi" aria-label="Chiudi / Close">✕</button>
+  <img id="fotoFoglio" alt="">
+  <div class="contenuto">
+    <div class="firma" id="firmaFoglio"></div>
+    <h2 id="titoloFoglio"></h2>
+    <p id="sommario"></p>
+    <p id="articolo"></p>
+    <a id="fonte" target="_blank" rel="noopener"></a>
+  </div>
+</dialog>
+
+<!-- Stessa informativa di index.html: i testi sono nel gruppo "Fondo pagina" -->
+<footer>
+  <details id="cookie"><summary data-testo="cookieTitle"></summary><p data-testo="cookieText"></p></details>
+  <p class="autore" data-testo="footerAutore"></p>
+</footer>
+
+<script src="testi.js"></script>
+<script>
+  // Tutti i testi in un elenco unico: testi.pezzoNuovo1Title.it
+  const testi = Object.assign({}, ...Object.values(testiSito));
+
+  // TESTI NASCOSTI con il pulsante "Nascondi" di modifica-testi.html: per la pagina e' come se fossero vuoti.
+  // Esempio: testiNascosti = ["heroSubtitle"] -> la frase sotto il titolo non si vede, ma in testi.js resta.
+  const testiNascosti = strutturaSito.testiNascosti || [];
+  testiNascosti.forEach(chiave => testi[chiave] = { it: '', en: '', file: '', link: '' });
+
+  const foglio = document.getElementById('foglio');
+
+  // Scritte della pagina per ogni tipo di contenuto: nome, nome nel filtro, invito a cliccare
+  const tipi = {
+    tutto:    { it: ['', 'Tutto', ''],                                  en: ['', 'All', ''] },
+    articolo: { it: ['Articolo', 'Articoli', 'Leggi l\'articolo'],      en: ['Article', 'Articles', 'Read the article'] },
+    giornale: { it: ['Dai giornali', 'Giornali', 'Leggi sul sito ↗'],   en: ['In the press', 'Press', 'Read on their site ↗'] },
+    video:    { it: ['Video', 'Video', 'Guarda su YouTube ↗'],          en: ['Video', 'Videos', 'Watch on YouTube ↗'] },
+    foto:     { it: ['Foto', 'Foto', 'Guarda la foto'],                 en: ['Photo', 'Photos', 'View the photo'] }
+  };
+
+  // La lingua arriva nell'indirizzo dalle altre pagine: editoriale.html?lingua=en
+  let lingua = new URLSearchParams(location.search).get('lingua') === 'en' ? 'en' : 'it';
+  let filtro = 'tutto';
+
+  // Scrive un testo nella lingua scelta; se manca l'inglese usa l'italiano.
+  // I link si scrivono [parole](indirizzo): con conLink diventano cliccabili, altrimenti restano le parole.
+  // Esempio: "Vedi gli [orari](#orari-tariffe)" -> "orari" porta a index.html#orari-tariffe
+  function scriviTesto(elemento, chiave, conLink) {
+    const testo = testi[chiave]?.[lingua] || testi[chiave]?.it || '';
+    // split divide in gruppi di tre: testo normale, parole del link, indirizzo, testo normale...
+    const pezzi = testo.split(/\[([^\]]+)\]\(([^)\s]+)\)/);
+    elemento.textContent = '';
+    for (let i = 0; i < pezzi.length; i += 3) {
+      if (pezzi[i]) elemento.append(pezzi[i]);
+      if (i + 1 === pezzi.length) break;
+      const link = document.createElement('a');
+      const indirizzo = pezzi[i + 2];
+      link.textContent = pezzi[i + 1];
+      link.href = indirizzo.startsWith('#') ? 'index.html?lingua=' + lingua + indirizzo : indirizzo;
+      if (!/^(#|mailto:|tel:)/i.test(indirizzo)) { link.target = '_blank'; link.rel = 'noopener'; }
+      elemento.append(conLink ? link : pezzi[i + 1]);
+    }
+  }
+
+  // Raccoglie cio' che serve per mostrare un contenuto. Esempio: leggiPezzo("pezzoNuovo2") risponde
+  //   { tipo: "video", link: "https://youtu.be/...", foto: "https://i.ytimg.com/vi/.../hqdefault.jpg", firma: ["Tripilare", "2024"] }
+  function leggiPezzo(nome) {
+    const link = testi[nome + 'Link']?.link || '';
+    const codiceVideo = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/)?.[1];
+    const tipo = testi[nome + 'Text']?.it ? 'articolo' : codiceVideo ? 'video' : link ? 'giornale' : 'foto';
+    const foto = testi[nome + 'Foto']?.file || (codiceVideo ? 'https://i.ytimg.com/vi/' + codiceVideo + '/hqdefault.jpg' : '');
+    const firma = ['Fonte', 'Data'].map(campo => testi[nome + campo]?.[lingua] || testi[nome + campo]?.it).filter(Boolean);
+    return { tipo, link, foto, firma };
+  }
+
+  // Scrive tutti i testi, i pulsanti del filtro e le schede, nell'ordine scelto in modifica-testi.html
+  function componiPagina() {
+    document.documentElement.lang = lingua;
+    document.querySelectorAll('[data-testo]').forEach(elemento => scriviTesto(elemento, elemento.dataset.testo));
+    document.querySelectorAll('[data-pagina]').forEach(link => link.href = link.dataset.pagina + '?lingua=' + lingua);
+    document.querySelectorAll('[data-lingua]').forEach(pulsante => pulsante.setAttribute('aria-pressed', pulsante.dataset.lingua === lingua));
+
+    // Un contenuto appena aggiunto e ancora senza titolo non compare
+    const { ordine, nascosti } = strutturaSito.editoriale;
+    const visibili = ordine.filter(nome => !nascosti.includes(nome) && testi[nome + 'Title']?.it);
+
+    // Filtro: solo i tipi che esistono davvero. Senza video, il pulsante "Video" non c'e'
+    const tipiPresenti = Object.keys(tipi).filter(tipo => tipo === 'tutto' || visibili.some(nome => leggiPezzo(nome).tipo === tipo));
+    document.getElementById('filtri').hidden = tipiPresenti.length < 3;
+    document.getElementById('filtri').replaceChildren(...tipiPresenti.map(tipo => {
+      const pulsante = document.createElement('button');
+      pulsante.textContent = tipi[tipo][lingua][1];
+      pulsante.dataset.tipo = tipo;
+      pulsante.setAttribute('aria-pressed', tipo === filtro);
+      return pulsante;
+    }));
+
+    document.getElementById('schede').replaceChildren(...visibili.filter(nome => filtro === 'tutto' || leggiPezzo(nome).tipo === filtro).map(nome => {
+      const { tipo, link, foto, firma } = leggiPezzo(nome);
+      const scheda = document.createElement('a');
+      scheda.className = 'scheda ' + tipo;
+      scheda.innerHTML = '<div class="riquadro"><span></span></div><div><div class="firma"><b></b></div><h2></h2><p></p><span class="azione"></span></div>';
+      // Articoli e foto si aprono qui (#pezzoNuovo1), giornali e video in una scheda nuova del browser
+      const siApreQui = tipo === 'articolo' || tipo === 'foto';
+      scheda.href = siApreQui ? '#' + nome : link;
+      if (!siApreQui) { scheda.target = '_blank'; scheda.rel = 'noopener'; }
+
+      const riquadro = scheda.querySelector('.riquadro');
+      riquadro.firstChild.textContent = firma[0] || tipi[tipo][lingua][0];
+      if (foto) {
+        const immagine = new Image();
+        immagine.loading = 'lazy';
+        immagine.alt = '';
+        immagine.onerror = () => immagine.remove();     // foto mancante: resta il nome su fondo blu
+        immagine.src = foto;
+        riquadro.append(immagine);
+      }
+      scheda.querySelector('b').textContent = tipi[tipo][lingua][0];
+      scheda.querySelector('.firma').append(firma.map(parte => ' · ' + parte).join(''));
+      scriviTesto(scheda.querySelector('h2'), nome + 'Title');
+      scriviTesto(scheda.querySelector('p'), nome + 'Desc');
+      scheda.querySelector('.azione').textContent = tipi[tipo][lingua][2];
+      return scheda;
+    }));
+  }
+
+  // Apre il foglio indicato nell'indirizzo, o lo chiude se non c'e'. Cosi' ogni articolo ha un suo link
+  // da condividere (editoriale.html#pezzoNuovo1) e il tasto Indietro del browser chiude il foglio.
+  function apriDaIndirizzo() {
+    const nome = location.hash.slice(1);
+    if (!strutturaSito.editoriale.ordine.includes(nome) || strutturaSito.editoriale.nascosti.includes(nome)) {
+      if (foglio.open) foglio.close();
+      document.documentElement.style.overflow = '';
+      return;
+    }
+    const { tipo, link, foto, firma } = leggiPezzo(nome);
+    const immagine = document.getElementById('fotoFoglio');
+    immagine.hidden = !foto;
+    immagine.style.display = foto ? '' : 'none';
+    immagine.onerror = () => immagine.style.display = 'none';
+    if (foto) immagine.src = foto; else immagine.removeAttribute('src');
+    document.getElementById('firmaFoglio').textContent = [tipi[tipo][lingua][0], ...firma].join(' · ');
+    scriviTesto(document.getElementById('titoloFoglio'), nome + 'Title');
+    scriviTesto(document.getElementById('sommario'), nome + 'Desc', true);
+    scriviTesto(document.getElementById('articolo'), nome + 'Text', true);
+    const fonte = document.getElementById('fonte');
+    fonte.textContent = link ? (lingua === 'en' ? 'Find out more ↗' : 'Per saperne di più ↗') : '';
+    if (link) fonte.href = link.startsWith('#') ? 'index.html' + link : link;
+    if (!foglio.open) foglio.showModal();
+    foglio.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';      // sotto non si scorre
+  }
+
+  // COMANDI: indirizzo, chiusura (✕, Esc, clic fuori), filtro e lingua
+  window.addEventListener('hashchange', apriDaIndirizzo);
+  function chiudiFoglio() {
+    history.replaceState(null, '', location.href.split('#')[0]);    // toglie #pezzoNuovo1 dall'indirizzo
+    apriDaIndirizzo();                                              // senza indirizzo il foglio si chiude
+  }
+  document.getElementById('chiudi').addEventListener('click', chiudiFoglio);
+  foglio.addEventListener('click', evento => { if (evento.target === foglio) chiudiFoglio(); });
+  foglio.addEventListener('close', () => { if (!foglio.open) chiudiFoglio(); });   // chiuso con Esc
+  document.getElementById('filtri').addEventListener('click', evento => {
+    if (!evento.target.dataset.tipo) return;
+    filtro = evento.target.dataset.tipo;
+    componiPagina();
+    document.querySelector('#filtri [aria-pressed=true]').focus();
+  });
+  document.querySelectorAll('[data-lingua]').forEach(pulsante => pulsante.addEventListener('click', () => {
+    lingua = pulsante.dataset.lingua;
+    componiPagina();
+  }));
+
+  componiPagina();
+  apriDaIndirizzo();
+</script>
+</body>
+</html>

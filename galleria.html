@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foto | Funicolare di Capri</title>
+<!--
+  PAGINA FOTO: mosaico di foto a colonne; con un clic la foto "vola" al centro e si ingrandisce.
+  Foto, titoli e descrizioni NON si scrivono qui: stanno in testi.js e si cambiano con modifica-testi.html
+  (blocco "Pagina foto").
+  1. strutturaSito.fotografie dice quali foto mostrare e in che ordine, per esempio scattoNuovo1
+  2. testiSito["Pagina foto"] contiene, per ogni foto:
+       scattoNuovo1Foto  = { file: "img/arco.jpg" }
+       scattoNuovo1Title = { it: "L'arco", en: "The arch" }
+       scattoNuovo1Desc  = { it: "Descrizione...", en: "Description..." }
+  3. VIDEO, sotto le foto: strutturaSito.video dice l'ordine, testiSito["Pagina foto: video"] i contenuti:
+       videoNuovo1Link = { link: "video/salita.mp4" }               file del sito, senza pubblicita'
+       videoNuovo2Link = { link: "https://youtu.be/8NNTV0P5ee0" }   YouTube, si carica solo dopo il clic
+       videoNuovo1Foto = { file: "img/copertina.jpg" }              copertina (per YouTube arriva da sola)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* Stessi colori e caratteri di index.html */
+  * { box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }                 /* la pagina non si sposta quando si apre una foto */
+  body { margin: 0; font: 16px/1.6 Inter, system-ui, sans-serif; color: #1E293B; background: #FAFBFC; }
+  h1, h2, .marchio strong { font-family: 'Playfair Display', Georgia, serif; line-height: 1.2; color: #072638; }
+  button { font: inherit; cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 3px solid #EAB308; outline-offset: 3px; }
+  :is(h1, h2, p, strong, small, a):empty { display: none; }   /* un testo lasciato vuoto non occupa spazio */
+  #cookie:has(> :empty) { display: none; }   /* titolo o testo nascosto: sparisce tutta l'informativa */
+
+  /* Barra in alto */
+  header { position: sticky; top: 0; z-index: 1; background: rgba(255, 255, 255, .95); border-bottom: 1px solid #E2E8F0; }
+  .barra { max-width: 1400px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .marchio { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .marchio img { height: 64px; width: auto; }
+  @media (max-width: 639px) { .marchio img { height: 48px; } .marchio span { display: none; } }   /* sul telefono basta il logo, che contiene il nome */
+  .marchio strong { display: block; font-size: 20px; }
+  .marchio small { display: block; font-size: 12px; color: #01579B; }
+  .lingue { display: flex; padding: 4px; border: 1px solid #E1EFF8; border-radius: 99px; background: #F0F7FC; }
+  .lingue button { padding: 6px 12px; border: 0; border-radius: 99px; background: none; font-size: 12px; font-weight: 700; color: #0B3954; }
+  .lingue [aria-pressed=true] { background: #01579B; color: #fff; }
+
+  main { max-width: 1400px; margin: 0 auto; padding: 32px 20px 64px; }
+  .torna { color: #01579B; font-weight: 600; text-decoration: none; }
+  .torna:hover { text-decoration: underline; }
+  h1 { font-size: clamp(30px, 5vw, 46px); margin: 12px 0 8px; }
+  .introduzione { white-space: pre-line; max-width: 65ch; margin: 0 0 32px; color: #475569; }
+
+  /* MOSAICO: colonne affiancate, ogni foto mantiene le sue proporzioni */
+  #mosaico { display: flex; align-items: flex-start; gap: 16px; }
+  .colonna { flex: 1 1 0; min-width: 0; display: grid; gap: 16px; }
+  .miniatura { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #E1EFF8; color: #fff; text-align: left; cursor: zoom-in; }
+  .miniatura[hidden] { display: none; }
+  .miniatura img { display: block; width: 100%; height: auto; transition: transform .5s; }
+  .miniatura:hover img { transform: scale(1.05); }
+  .scritta { position: absolute; inset: auto 0 0; padding: 48px 16px 14px; background: linear-gradient(transparent, rgba(7, 38, 56, .88)); }
+  .scritta strong { display: block; line-height: 1.3; }
+  /* La descrizione compare passando il mouse (o con il tasto Tab), al massimo su 3 righe */
+  .scritta small { font-size: 14px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; max-height: 0; opacity: 0; transition: max-height .3s, opacity .3s; }
+  .miniatura:hover small, .miniatura:focus-visible small { max-height: 4.2em; opacity: 1; }
+
+  /* VIDEO sotto le foto: uno per riga sul telefono, affiancati sul PC */
+  #sezioneVideo { margin-top: 56px; }
+  #sezioneVideo h2 { font-size: clamp(24px, 4vw, 34px); margin: 0 0 20px; }
+  #elencoVideo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  #elencoVideo figure { margin: 0; max-width: 860px; }
+  .schermo { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: #072638 center / cover; }
+  .schermo::after { content: '▶'; position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; padding-left: 6px; border-radius: 50%; background: #FACC15; color: #072638; font-size: 30px; line-height: 72px; text-align: center; }
+  video.schermo::after, iframe.schermo::after { content: none; }
+  #elencoVideo figcaption { margin-top: 10px; }
+  #elencoVideo figcaption strong { display: block; color: #072638; }
+  #elencoVideo figcaption small { font-size: 14px; color: #475569; white-space: pre-line; }
+
+  /* Informativa cookie in fondo alla pagina */
+  footer { padding: 24px 20px; background: #072638; color: #E1EFF8; font-size: 14px; }
+  footer details { max-width: 1360px; margin: 0 auto; }
+  footer summary { width: fit-content; cursor: pointer; }
+  footer p { max-width: 75ch; white-space: pre-line; }
+  footer .autore { max-width: 1360px; margin: 12px auto 0; }
+
+  /* FOTO INGRANDITA */
+  dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 20px; border: 0; background: none; overflow: hidden auto; touch-action: pan-y pinch-zoom; }
+  dialog::backdrop { background: rgba(7, 38, 56, .9); }
+  .cornice { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: zoom-out; }
+  #fotoGrande { width: auto; height: auto; max-width: min(100%, 1200px); max-height: 70dvh; border: 8px solid #fff; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+  #didascalia { max-width: 720px; color: #fff; text-align: center; cursor: auto; }
+  #didascalia h2 { margin: 0 0 4px; font-size: 24px; color: #fff; }
+  #didascalia p { margin: 0; white-space: pre-line; }
+  #didascalia a { color: #FACC15; }
+  .comando { position: fixed; z-index: 1; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: #072638; font-size: 22px; line-height: 1; }
+  .comando:hover { background: #FACC15; }
+  #chiudi { top: 16px; right: 16px; }
+  #precedente { left: 16px; top: calc(50% - 24px); }
+  #successiva { right: 16px; top: calc(50% - 24px); }
+  @media (max-width: 700px) {      /* sul telefono si scorre con il dito: le frecce vanno in basso */
+    #mosaico, .colonna { gap: 10px; }
+    .scritta { padding: 32px 10px 10px; font-size: 14px; }
+    .cornice { padding-bottom: 64px; }
+    #precedente, #successiva { top: auto; bottom: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <a class="marchio" data-pagina="index.html" href="index.html"><img src="img/logo-funicolare.png" width="480" height="287" alt="Funicolare di Capri"><span><strong data-testo="brandName"></strong><small data-testo="brandSub"></small></span></a>
+    <div class="lingue" role="group" aria-label="Lingua / Language">
+      <button data-lingua="it">IT</button><button data-lingua="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <a class="torna" data-pagina="index.html" href="index.html" data-testo="paginaFotoTorna"></a>
+  <h1 data-testo="paginaFotoTitle"></h1>
+  <p class="introduzione" data-testo="paginaFotoText"></p>
+  <div id="mosaico"></div>
+  <section id="sezioneVideo">
+    <h2 data-testo="videoTitle"></h2>
+    <div id="elencoVideo"></div>
+  </section>
+</main>
+
+<!-- Stessa informativa di index.html: i testi sono nel gruppo "Fondo pagina" -->
+<footer>
+  <details id="cookie"><summary data-testo="cookieTitle"></summary><p data-testo="cookieText"></p></details>
+  <p class="autore" data-testo="footerAutore"></p>
+</footer>
+
+<dialog id="finestra" aria-labelledby="titoloGrande">
+  <button class="comando" id="chiudi" aria-label="Chiudi / Close">✕</button>
+  <button class="comando" id="precedente" aria-label="Foto precedente / Previous photo">←</button>
+  <button class="comando" id="successiva" aria-label="Foto successiva / Next photo">→</button>
+  <div class="cornice">
+    <img id="fotoGrande" alt="">
+    <div id="didascalia"><h2 id="titoloGrande"></h2><p id="testoGrande"></p></div>
+  </div>
+</dialog>
+
+<script src="testi.js"></script>
+<script>
+  // Tutti i testi in un elenco unico: testi.scattoNuovo1Title.it
+  const testi = Object.assign({}, ...Object.values(testiSito));
+
+  // TESTI NASCOSTI con il pulsante "Nascondi" di modifica-testi.html: per la pagina e' come se fossero vuoti.
+  // Esempio: testiNascosti = ["heroSubtitle"] -> la frase sotto il titolo non si vede, ma in testi.js resta.
+  const testiNascosti = strutturaSito.testiNascosti || [];
+  testiNascosti.forEach(chiave => testi[chiave] = { it: '', en: '', file: '', link: '' });
+
+  const mosaico = document.getElementById('mosaico');
+  const finestra = document.getElementById('finestra');
+  const fotoGrande = document.getElementById('fotoGrande');
+  const didascalia = document.getElementById('didascalia');
+  const senzaMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;   // scelta dell'utente nel suo sistema
+
+  // La lingua arriva da index.html nell'indirizzo: galleria.html?lingua=en
+  let lingua = new URLSearchParams(location.search).get('lingua') === 'en' ? 'en' : 'it';
+  let miniature = [];          // foto del mosaico, nell'ordine scelto in modifica-testi.html
+  let miniaturaAperta = null;  // foto ingrandita in questo momento
+
+  // Scrive un testo nella lingua scelta; se manca l'inglese usa l'italiano.
+  // I link si scrivono [parole](indirizzo): con conLink diventano cliccabili, altrimenti restano le parole.
+  // Esempio: "Vedi gli [orari](#orari-tariffe)" -> "orari" porta a index.html#orari-tariffe
+  function scriviTesto(elemento, chiave, conLink) {
+    const testo = testi[chiave]?.[lingua] || testi[chiave]?.it || '';
+    // split divide in gruppi di tre: testo normale, parole del link, indirizzo, testo normale...
+    const pezzi = testo.split(/\[([^\]]+)\]\(([^)\s]+)\)/);
+    elemento.textContent = '';
+    for (let i = 0; i < pezzi.length; i += 3) {
+      if (pezzi[i]) elemento.append(pezzi[i]);
+      if (i + 1 === pezzi.length) break;
+      const link = document.createElement('a');
+      const indirizzo = pezzi[i + 2];
+      link.textContent = pezzi[i + 1];
+      link.href = indirizzo.startsWith('#') ? 'index.html?lingua=' + lingua + indirizzo : indirizzo;
+      if (!/^(#|mailto:|tel:)/i.test(indirizzo)) { link.target = '_blank'; link.rel = 'noopener'; }
+      elemento.append(conLink ? link : pezzi[i + 1]);
+    }
+  }
+
+  // Scrive i testi e compone il mosaico: ogni foto va nella colonna piu' corta, partendo da sinistra.
+  // Esempio con 3 colonne: le prime tre foto stanno in cima, la quarta sotto la piu' bassa delle tre.
+  function componiPagina() {
+    document.documentElement.lang = lingua;
+    document.querySelectorAll('[data-testo]').forEach(elemento => scriviTesto(elemento, elemento.dataset.testo));
+    document.querySelectorAll('[data-pagina]').forEach(link => link.href = link.dataset.pagina + '?lingua=' + lingua);
+    document.querySelectorAll('[data-lingua]').forEach(pulsante => pulsante.setAttribute('aria-pressed', pulsante.dataset.lingua === lingua));
+
+    const numeroColonne = innerWidth < 700 ? 2 : innerWidth < 1100 ? 3 : 4;
+    const colonne = Array.from({ length: numeroColonne }, () => ({ elemento: document.createElement('div'), altezza: 0 }));
+    colonne.forEach(colonna => colonna.elemento.className = 'colonna');
+
+    const { ordine, nascosti } = strutturaSito.fotografie;
+    miniature = ordine.filter(nome => !nascosti.includes(nome) && testi[nome + 'Foto']?.file).map(nome => {
+      // Le misure le scrive modifica-testi.html; se mancano si suppone una foto 4:3
+      const { file, larghezza = 4, altezza = 3 } = testi[nome + 'Foto'];
+      const miniatura = document.createElement('button');
+      miniatura.className = 'miniatura';
+      miniatura.dataset.nome = nome;
+      miniatura.innerHTML = '<img loading="lazy" alt=""><span class="scritta"><strong></strong><small></small></span>';
+      const [immagine, scritta] = miniatura.children;
+      immagine.onerror = () => miniatura.hidden = true;      // file mancante: la foto non si mostra
+      immagine.width = larghezza;
+      immagine.height = altezza;
+      immagine.src = file;
+      scriviTesto(scritta.children[0], nome + 'Title');
+      scriviTesto(scritta.children[1], nome + 'Desc');
+      scritta.hidden = !scritta.textContent;
+      if (scritta.hidden) miniatura.setAttribute('aria-label', 'Foto / Photo');
+
+      const colonnaCorta = colonne.reduce((corta, altra) => altra.altezza < corta.altezza - 0.01 ? altra : corta);
+      colonnaCorta.altezza += altezza / larghezza;
+      colonnaCorta.elemento.append(miniatura);
+      return miniatura;
+    });
+    mosaico.replaceChildren(...colonne.map(colonna => colonna.elemento));
+
+    // VIDEO: un file del sito usa il lettore del browser; per YouTube si mostra solo la copertina,
+    // e il lettore (con i suoi cookie e l'eventuale pubblicita') arriva dopo il clic.
+    // Cambiando lingua i lettori gia' pronti restano, cosi' un video in corso non si ferma.
+    const elencoVideo = document.getElementById('elencoVideo');
+    const videoVisibili = strutturaSito.video.ordine.filter(nome => !strutturaSito.video.nascosti.includes(nome) && testi[nome + 'Link']?.link);
+    document.getElementById('sezioneVideo').hidden = videoVisibili.length === 0;
+    videoVisibili.forEach(nome => {
+      let riquadro = elencoVideo.querySelector('[data-nome="' + nome + '"]');
+      if (!riquadro) {
+        const indirizzo = testi[nome + 'Link'].link;
+        const codiceYouTube = indirizzo.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/)?.[1];
+        const copertina = testi[nome + 'Foto']?.file || (codiceYouTube ? 'https://i.ytimg.com/vi/' + codiceYouTube + '/hqdefault.jpg' : '');
+        riquadro = document.createElement('figure');
+        riquadro.dataset.nome = nome;
+        riquadro.innerHTML = (codiceYouTube ? '<button class="schermo"></button>' : '<video class="schermo" controls playsinline preload="none"></video>')
+          + '<figcaption><strong></strong><small></small></figcaption>';
+        const schermo = riquadro.firstChild;
+        if (!codiceYouTube) {
+          schermo.src = indirizzo;
+          if (copertina) schermo.poster = copertina; else schermo.preload = 'metadata';   // senza copertina: primo fotogramma
+        } else {
+          schermo.style.backgroundImage = 'url("' + copertina + '")';
+          schermo.addEventListener('click', () => {
+            // Aprendo la pagina con doppio clic (file://) YouTube rifiuta il lettore: si apre il suo sito
+            if (location.protocol === 'file:') { window.open(indirizzo, '_blank', 'noopener'); return; }
+            const lettore = document.createElement('iframe');
+            lettore.className = 'schermo';
+            lettore.title = riquadro.querySelector('strong').textContent || 'YouTube';
+            lettore.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            lettore.referrerPolicy = 'strict-origin-when-cross-origin';
+            lettore.src = 'https://www.youtube-nocookie.com/embed/' + codiceYouTube + '?autoplay=1&rel=0';
+            schermo.replaceWith(lettore);
+          });
+        }
+        elencoVideo.append(riquadro);
+      }
+      const [titolo, descrizione] = riquadro.lastChild.children;
+      scriviTesto(titolo, nome + 'Title', true);
+      scriviTesto(descrizione, nome + 'Desc', true);
+      riquadro.firstChild.setAttribute('aria-label', 'Video: ' + titolo.textContent);
+    });
+  }
+
+  // Passi del volo tra la miniatura e la foto grande, con una piccola rotazione e un rimbalzo.
+  // Esempio: miniatura larga 300 e foto grande larga 900 -> il volo parte da scale(0.33).
+  function passiDelVolo(miniatura) {
+    const piccola = miniatura.getBoundingClientRect();
+    const grande = fotoGrande.getBoundingClientRect();
+    const spostaX = piccola.left + piccola.width / 2 - grande.left - grande.width / 2;
+    const spostaY = piccola.top + piccola.height / 2 - grande.top - grande.height / 2;
+    return [
+      { transform: `translate(${spostaX}px, ${spostaY}px) scale(${piccola.width / grande.width})` },
+      { transform: `translate(${spostaX * 0.3}px, ${spostaY * 0.3}px) scale(0.85) rotate(-7deg)`, offset: 0.45 },
+      { transform: 'scale(1.05) rotate(2deg)', offset: 0.75 },
+      { transform: 'none' }
+    ];
+  }
+
+  // Mostra una foto ingrandita. direzione: 0 = appena cliccata (volo), 1 = successiva, -1 = precedente
+  async function mostraFoto(miniatura, direzione) {
+    if (miniaturaAperta) miniaturaAperta.style.visibility = '';
+    miniaturaAperta = miniatura;
+    const nome = miniatura.dataset.nome;
+    fotoGrande.src = testi[nome + 'Foto'].file;
+    fotoGrande.style.visibility = 'hidden';                    // si vede solo quando e' pronta
+    scriviTesto(didascalia.children[0], nome + 'Title', true);
+    scriviTesto(didascalia.children[1], nome + 'Desc', true);
+    fotoGrande.alt = didascalia.children[0].textContent;
+    if (!finestra.open) {
+      finestra.showModal();
+      document.documentElement.style.overflow = 'hidden';      // sotto non si scorre
+    }
+    finestra.scrollTop = 0;
+    await fotoGrande.decode().catch(() => {});                 // aspetta che la foto sia caricata
+    if (miniaturaAperta !== miniatura) return;                 // nel frattempo si e' chiuso o cambiato foto
+
+    fotoGrande.style.visibility = '';
+    miniatura.style.visibility = 'hidden';                     // sembra davvero staccarsi dal mosaico
+    if (senzaMovimento) return;
+    fotoGrande.getAnimations().forEach(animazione => animazione.cancel());
+    fotoGrande.animate(direzione === 0 ? passiDelVolo(miniatura)
+      : [{ transform: `translateX(${direzione * 120}px) rotate(${direzione * 6}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
+      { duration: direzione === 0 ? 650 : 350, easing: 'ease-out' });
+    didascalia.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 350, delay: direzione === 0 ? 350 : 0, fill: 'backwards', easing: 'ease-out' });
+  }
+
+  // Passa alla foto vicina saltando quelle senza file; dopo l'ultima ricomincia dalla prima
+  function cambiaFoto(direzione) {
+    const visibili = miniature.filter(miniatura => !miniatura.hidden);
+    const posizione = visibili.indexOf(miniaturaAperta);
+    if (posizione >= 0 && visibili.length > 1) mostraFoto(visibili[(posizione + direzione + visibili.length) % visibili.length], direzione);
+  }
+
+  // Chiude: la foto torna al suo posto nel mosaico facendo il volo al contrario
+  async function chiudiFoto() {
+    const miniatura = miniaturaAperta;
+    if (!miniatura) return;                                    // si sta gia' chiudendo
+    miniaturaAperta = null;
+    miniatura.scrollIntoView({ block: 'nearest' });
+    if (!senzaMovimento && fotoGrande.style.visibility === '') {
+      fotoGrande.getAnimations().forEach(animazione => animazione.cancel());   // chiusa durante l'apertura
+      const partenza = passiDelVolo(miniatura)[0];
+      didascalia.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, fill: 'forwards' });
+      const volo = fotoGrande.animate([{ transform: 'none' }, partenza], { duration: 300, easing: 'ease-in', fill: 'forwards' });
+      // Si chiude comunque dopo 400 ms: con la finestra in secondo piano il browser ferma le animazioni
+      await Promise.race([volo.finished, new Promise(fine => setTimeout(fine, 400))]).catch(() => {});
+    }
+    finestra.close();
+    miniatura.style.visibility = '';
+    [fotoGrande, didascalia].forEach(elemento => elemento.getAnimations().forEach(animazione => animazione.cancel()));
+    miniatura.focus({ preventScroll: true });
+  }
+
+  // COMANDI: clic sulle foto, pulsanti, tastiera (Esc e frecce) e dito sul telefono
+  mosaico.addEventListener('click', evento => {
+    const miniatura = evento.target.closest('.miniatura');
+    if (miniatura && !finestra.open) mostraFoto(miniatura, 0);
+  });
+  document.getElementById('precedente').addEventListener('click', () => cambiaFoto(-1));
+  document.getElementById('successiva').addEventListener('click', () => cambiaFoto(1));
+  finestra.addEventListener('click', evento => {               // clic ovunque, tranne su testo e frecce: chiude
+    if (!evento.target.closest('#didascalia, #precedente, #successiva')) chiudiFoto();
+  });
+  finestra.addEventListener('cancel', evento => { evento.preventDefault(); chiudiFoto(); });   // tasto Indietro di Android
+  finestra.addEventListener('close', () => {
+    document.documentElement.style.overflow = '';
+    if (miniaturaAperta) miniaturaAperta.style.visibility = '';
+    miniaturaAperta = null;
+  });
+  finestra.addEventListener('keydown', evento => {
+    if (evento.key === 'Escape') { evento.preventDefault(); chiudiFoto(); }
+    if (evento.key === 'ArrowLeft') cambiaFoto(-1);
+    if (evento.key === 'ArrowRight') cambiaFoto(1);
+  });
+  let inizioDito = 0;
+  finestra.addEventListener('touchstart', evento => inizioDito = evento.touches.length === 1 ? evento.touches[0].clientX : NaN, { passive: true });
+  finestra.addEventListener('touchend', evento => {
+    const percorso = evento.changedTouches[0].clientX - inizioDito;       // verso sinistra = foto successiva
+    if (Math.abs(percorso) > 60) cambiaFoto(percorso < 0 ? 1 : -1);
+  });
+
+  document.querySelectorAll('[data-lingua]').forEach(pulsante => pulsante.addEventListener('click', () => {
+    lingua = pulsante.dataset.lingua;
+    componiPagina();
+  }));
+  // Cambiando la larghezza della finestra possono servire piu' o meno colonne
+  ['(max-width: 699px)', '(max-width: 1099px)'].forEach(misura => matchMedia(misura).addEventListener('change', () => {
+    if (finestra.open) finestra.close();
+    componiPagina();
+  }));
+
+  componiPagina();
+</script>
+</body>
+</html>
