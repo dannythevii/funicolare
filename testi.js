@@ -730,7 +730,7 @@ const testiSito = {
       "en": ""
     },
     "videoNuovo2Link": {
-      "link": "https://youtu.be/gEeMQPwRycY?si=kE2izwP_PZbrF2aF&t=1598"
+      "link": "https://youtu.be/gEeMQPwRycY?t=1598"
     },
     "videoNuovo2Foto": {
       "file": ""
