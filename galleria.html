@@ -16,6 +16,9 @@
   3. VIDEO, sotto le foto: strutturaSito.video dice l'ordine, testiSito["Pagina foto: video"] i contenuti:
        videoNuovo1Link = { link: "video/salita.mp4" }               file del sito, senza pubblicita'
        videoNuovo2Link = { link: "https://youtu.be/8NNTV0P5ee0" }   YouTube, si carica solo dopo il clic
+       Un link YouTube con il minuto parte da li' e si ferma 3 minuti dopo; con &end= si sceglie la fine:
+         https://youtu.be/gEeMQPwRycY?t=1596            da 26:36 a 29:36
+         https://youtu.be/gEeMQPwRycY?t=1596&end=1778   da 26:36 a 29:38
        videoNuovo1Foto = { file: "img/copertina.jpg" }              copertina (per YouTube arriva da sola)
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -249,7 +252,15 @@
             lettore.title = riquadro.querySelector('strong').textContent || 'YouTube';
             lettore.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
             lettore.referrerPolicy = 'strict-origin-when-cross-origin';
-            lettore.src = 'https://www.youtube-nocookie.com/embed/' + codiceYouTube + '?autoplay=1&rel=0';
+            // Inizio e fine in secondi. Esempi: t=1596, t=1596s e t=26m36s valgono tutti 1596
+            const opzioni = new URL(indirizzo, 'https://youtu.be').searchParams;
+            const [inizio, fineScelta] = [opzioni.get('t') || opzioni.get('start'), opzioni.get('end')].map(tempo => {
+              const [, ore, minuti, secondi] = (tempo || '').match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/) || [];
+              return (ore || 0) * 3600 + (minuti || 0) * 60 + Number(secondi || 0);
+            });
+            const fine = fineScelta || (inizio ? inizio + 180 : 0);      // senza &end= si ferma dopo 3 minuti
+            lettore.src = 'https://www.youtube-nocookie.com/embed/' + codiceYouTube + '?autoplay=1&rel=0'
+              + (inizio ? '&start=' + inizio : '') + (fine ? '&end=' + fine : '');
             schermo.replaceWith(lettore);
           });
         }
